@@ -90,7 +90,7 @@ app.post("/api/chat", rateLimit, async (req, res) => {
 
   try {
     const r = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -109,8 +109,7 @@ app.post("/api/chat", rateLimit, async (req, res) => {
       const errText = await r.text().catch(() => "");
       console.error("Gemini error:", r.status, errText);
       return res.status(502).json({
-        reply: lang === "fr" ? "Gemini est temporairement indisponible." : "Gemini is temporarily unavailable.",
-        debugStatus: r.status
+        reply: lang === "fr" ? "Gemini est temporairement indisponible." : "Gemini is temporarily unavailable."
       });
     }
 
