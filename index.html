@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aide Washiez — Assistant fan</title>
+<title>Washiez Help — Fan Assistant</title>
 <style>
 :root{
   --bg:#f3f6f9;--surface:#ffffff;--surface-2:#f8fafc;--border:#e2e8f0;
@@ -44,6 +44,16 @@ header{
 }
 h1{margin:0;font-size:15px;font-weight:650;letter-spacing:-.01em}
 .sub{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.header-right{display:flex;align-items:center;gap:8px}
+.lang-switch{
+  display:inline-flex;padding:2px;border-radius:8px;
+  background:var(--surface-2);border:1px solid var(--border);
+}
+.lang-btn{
+  border:0;background:transparent;color:var(--muted);
+  font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;cursor:pointer;
+}
+.lang-btn.active{background:var(--brand);color:var(--brand-ink)}
 .badge{
   display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
   padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);
@@ -114,11 +124,17 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
     <div class="brand">
       <div class="logo" aria-hidden="true">🚗</div>
       <div>
-        <h1>Aide Washiez</h1>
-        <p class="sub">Assistant fan non officiel · Roblox</p>
+        <h1 id="title">Washiez Help</h1>
+        <p class="sub" id="subtitle">Unofficial fan assistant · Roblox</p>
       </div>
     </div>
-    <div class="badge"><span class="dot" aria-hidden="true"></span>Gemini</div>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="fr">FR</button>
+      </div>
+      <div class="badge"><span class="dot" aria-hidden="true"></span>Gemini</div>
+    </div>
   </header>
 
   <main id="chat" aria-live="polite"></main>
@@ -126,36 +142,75 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
   <div class="controls">
     <div id="chips"></div>
     <form id="form">
-      <input id="q" aria-label="Ta question" placeholder="Pose une question sur Washiez…" autocomplete="off">
-      <button class="btn-send" id="send" type="submit">Envoyer</button>
+      <input id="q" aria-label="Ask a question about Washiez…" placeholder="Ask a question about Washiez…" autocomplete="off">
+      <button class="btn-send" id="send" type="submit">Send</button>
     </form>
     <div class="footer">
-      <nav aria-label="Liens Washiez">
-        <a href="https://www.roblox.com/games/6764533218/Washiez" target="_blank" rel="noopener">Jouer</a>
+      <nav aria-label="Washiez links">
+        <a id="link-play" href="https://www.roblox.com/games/6764533218/Washiez" target="_blank" rel="noopener">Play</a>
         <a href="https://www.roblox.com/games/6884042552/Application-Center" target="_blank" rel="noopener">Application</a>
         <a href="https://www.roblox.com/games/6868593153/Training-Center" target="_blank" rel="noopener">Training</a>
-        <a href="https://washiez.com/" target="_blank" rel="noopener">Site officiel</a>
+        <a id="link-site" href="https://washiez.com/" target="_blank" rel="noopener">Official site</a>
       </nav>
-      <button class="btn-clear" id="clear" type="button">Effacer</button>
+      <button class="btn-clear" id="clear" type="button">Clear</button>
     </div>
   </div>
 </div>
 
 <script>
-const SUGGESTIONS = [
-  "Laver ma voiture",
-  "Devenir employé",
-  "Monter en grade",
-  "Café et essence",
-  "Contacter le staff",
-  "Prison"
-];
+const I18N = {
+  en: {
+    title: "Washiez Help",
+    subtitle: "Unofficial fan assistant · Roblox",
+    placeholder: "Ask a question about Washiez…",
+    send: "Send",
+    clear: "Clear",
+    play: "Play",
+    site: "Official site",
+    typing: "Thinking…",
+    welcome: "Hi! Ask your question about Washiez or pick a shortcut.",
+    errorNet: "Network error. Please try again in a moment.",
+    fallback: "Response unavailable right now.",
+    suggestions: [
+      "Wash my car",
+      "Become an employee",
+      "Rank up",
+      "Cafe and gas",
+      "Contact staff",
+      "Jail"
+    ]
+  },
+  fr: {
+    title: "Aide Washiez",
+    subtitle: "Assistant fan non officiel · Roblox",
+    placeholder: "Pose une question sur Washiez…",
+    send: "Envoyer",
+    clear: "Effacer",
+    play: "Jouer",
+    site: "Site officiel",
+    typing: "Réflexion…",
+    welcome: "Salut ! Pose ta question sur Washiez ou choisis un raccourci.",
+    errorNet: "Erreur réseau. Réessaie dans un instant.",
+    fallback: "Réponse indisponible pour le moment.",
+    suggestions: [
+      "Laver ma voiture",
+      "Devenir employé",
+      "Monter en grade",
+      "Café et essence",
+      "Contacter le staff",
+      "Prison"
+    ]
+  }
+};
+
+let lang = localStorage.getItem("washai_lang") === "fr" ? "fr" : "en";
 
 const chat = document.getElementById("chat");
+const chipsEl = document.getElementById("chips");
 const form = document.getElementById("form");
 const input = document.getElementById("q");
 const sendBtn = document.getElementById("send");
-const history = []; // { role: "user" | "model", text: string }
+const history = [];
 
 function addMsg(text, role, extraClass = "") {
   const el = document.createElement("div");
@@ -166,41 +221,74 @@ function addMsg(text, role, extraClass = "") {
   return el;
 }
 
+function renderLang() {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("subtitle").textContent = t.subtitle;
+  document.getElementById("send").textContent = t.send;
+  document.getElementById("clear").textContent = t.clear;
+  document.getElementById("link-play").textContent = t.play;
+  document.getElementById("link-site").textContent = t.site;
+  input.placeholder = t.placeholder;
+  input.setAttribute("aria-label", t.placeholder);
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  chipsEl.textContent = "";
+  for (const label of t.suggestions) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = label;
+    b.onclick = () => ask(label);
+    chipsEl.appendChild(b);
+  }
+}
+
 async function ask(question) {
+  const t = I18N[lang];
   addMsg(question, "user");
   history.push({ role: "user", text: question });
 
-  const typing = addMsg("Réflexion…", "bot", "typing");
+  const typing = addMsg(t.typing, "bot", "typing");
   sendBtn.disabled = true;
 
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: question, history: history.slice(-8) })
+      body: JSON.stringify({
+        message: question,
+        lang,
+        history: history.slice(-8)
+      })
     });
     const data = await res.json();
     typing.remove();
-    const reply = data.reply || "Réponse indisponible pour le moment.";
+    const reply = data.reply || t.fallback;
     addMsg(reply, "bot");
     history.push({ role: "model", text: reply });
   } catch {
     typing.remove();
-    addMsg("Erreur réseau. Réessaie dans un instant.", "bot");
+    addMsg(t.errorNet, "bot");
   } finally {
     sendBtn.disabled = false;
     input.focus();
   }
 }
 
-for (const label of SUGGESTIONS) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "chip";
-  b.textContent = label;
-  b.onclick = () => ask(label);
-  document.getElementById("chips").appendChild(b);
-}
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.onclick = () => {
+    if (btn.dataset.lang === lang) return;
+    lang = btn.dataset.lang;
+    try { localStorage.setItem("washai_lang", lang); } catch {}
+    renderLang();
+    welcome();
+  };
+});
 
 form.onsubmit = e => {
   e.preventDefault();
@@ -213,10 +301,11 @@ form.onsubmit = e => {
 function welcome() {
   history.length = 0;
   chat.textContent = "";
-  addMsg("Salut ! Pose ta question sur Washiez ou choisis un raccourci.", "bot");
+  addMsg(I18N[lang].welcome, "bot");
 }
 
 document.getElementById("clear").onclick = welcome;
+renderLang();
 welcome();
 </script>
 </body>
