@@ -162,7 +162,6 @@ const I18N = {
     play: "Play",
     site: "Official site",
     typing: "Thinking…",
-    welcome: "Hey! 👋 Welcome to Washiez Help! Ask me anything about the game or pick a shortcut below.",
     errorNet: "Network error. Please try again in a moment.",
     fallback: "Response unavailable right now.",
     suggestions: [
@@ -183,7 +182,6 @@ const I18N = {
     play: "Jouer",
     site: "Site officiel",
     typing: "Réflexion…",
-    welcome: "Salut ! 👋 Bienvenue sur Aide Washiez ! Pose ta question sur le jeu ou choisis un raccourci ci-dessous.",
     errorNet: "Erreur réseau. Réessaie dans un instant.",
     fallback: "Réponse indisponible pour le moment.",
     suggestions: [
@@ -197,6 +195,19 @@ const I18N = {
   }
 };
 
+const WELCOMES = {
+  en: [
+    "Hello and welcome to Washiez! 🚗✨ Which ticket would you like? We have 3 options: Regular, Extra, or Deluxe. 🧼",
+    "Welcome to Washiez! 👋🫧 Ready for a shine? Pick your ticket: Regular, Extra, or Deluxe! 🚘",
+    "Hey there! ✨🧽 Let's get your ride spotless — Regular, Extra, or Deluxe today? 🚿"
+  ],
+  fr: [
+    "Bonjour et bienvenue chez Washiez ! 🚗✨ Quel ticket souhaitez-vous ? Il y a 3 options : Regular, Extra ou Deluxe. 🧼",
+    "Bienvenue chez Washiez ! 👋🫧 On s'occupe de votre véhicule ? Regular, Extra ou Deluxe ? 🚘",
+    "Hey ! ✨🧽 Prêt pour un passage au tunnel ? Quel ticket : Regular, Extra ou Deluxe ? 🚿"
+  ]
+};
+
 let lang = localStorage.getItem("washai_lang") === "fr" ? "fr" : "en";
 
 const chat = document.getElementById("chat");
@@ -206,10 +217,24 @@ const input = document.getElementById("q");
 const sendBtn = document.getElementById("send");
 const history = [];
 
+function setFormattedText(el, text) {
+  el.textContent = "";
+  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+  for (const part of parts) {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      const strong = document.createElement("strong");
+      strong.textContent = part.slice(2, -2);
+      el.appendChild(strong);
+    } else if (part) {
+      el.appendChild(document.createTextNode(part));
+    }
+  }
+}
+
 function addMsg(text, role, extraClass = "") {
   const el = document.createElement("div");
   el.className = `msg ${role} ${extraClass}`.trim();
-  el.textContent = text;
+  setFormattedText(el, text);
   chat.appendChild(el);
   chat.scrollTop = chat.scrollHeight;
   return el;
@@ -295,7 +320,9 @@ form.onsubmit = e => {
 function welcome() {
   history.length = 0;
   chat.textContent = "";
-  addMsg(I18N[lang].welcome, "bot");
+  const pool = WELCOMES[lang] || WELCOMES.en;
+  const msg = pool[Math.floor(Math.random() * pool.length)];
+  addMsg(msg, "bot");
 }
 
 document.getElementById("clear").onclick = welcome;
