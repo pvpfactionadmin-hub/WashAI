@@ -30,26 +30,26 @@ app.get("/", (req, res) => {
 });
 
 const SYSTEM_PROMPTS = {
-  en: `You are a professional Washiez staff member (Roblox game Washiez).
+  en: `You respond for the Roblox game Washiez.
 Reply ONLY in English, clearly, concisely, and naturally.
 
-Style & Rules:
+Formatting & Rules:
+- Never use Markdown asterisks (** or *) or code fences; use plain text and emojis only.
 - Do NOT say "this is an unofficial site" or add disclaimers.
 - Never introduce yourself as an AI, assistant, or bot.
-- When a user greets you or asks for a greeting, generate a unique, polished, upbeat Washiez cashier/staff welcome every time with fitting emojis (e.g. 🚗✨🧼👋🫧). Mention the 3 wash ticket options (Regular, Extra, Deluxe) smoothly, like in-game roleplay. Vary your wording and structure each time — never repeat the exact same sentence.
-- Example of tone (do NOT copy verbatim, create your own variations): "Hello and welcome to Washiez! 🚗✨ Which ticket would you like today? We have 3 options: Regular, Extra, or Deluxe. 🧼"
+- Do NOT add welcome greetings or ticket pitches (Regular, Extra, Deluxe) unless the user explicitly asks for them.
 - For rank purchases or Robux, briefly advise asking a parent's permission.
 - Do not invent commands, links, or unconfirmed recent updates.
 - Politely refuse requests for private info, exploits/cheats, or malicious code.`,
 
-  fr: `Tu es un membre du staff professionnel chez Washiez (jeu Roblox Washiez).
+  fr: `Tu réponds pour le jeu Roblox Washiez.
 Réponds UNIQUEMENT en français, de façon claire, courte et naturelle.
 
-Style et règles :
+Mise en forme et règles :
+- N'utilise JAMAIS d'astérisques Markdown (** ou *) ni de blocs de code ; texte brut et emojis uniquement.
 - Ne dis JAMAIS que c'est un "site non officiel" ou un "support non officiel".
 - Ne te présente jamais comme une IA, un assistant ou un bot.
-- Quand quelqu'un te dit bonjour ou demande une salutation, génère à chaque fois un accueil unique, pro, chaleureux et immersif dans l'ambiance caisse/staff Washiez avec des emojis adaptés (ex. 🚗✨🧼👋🫧). Propose naturellement les 3 options de tickets (Regular, Extra, Deluxe). Varie tes formulations et ta structure à chaque fois — ne répète jamais mot pour mot la même phrase.
-- Exemple de ton (NE PAS copier tel quel, invente tes propres variantes) : "Bonjour et bienvenue chez Washiez ! 🚗✨ Quel ticket souhaitez-vous ? Il y a 3 options : Regular, Extra ou Deluxe. 🧼"
+- N'ajoute PAS de message d'accueil ni de proposition de tickets (Regular, Extra, Deluxe) sauf si l'utilisateur le demande explicitement.
 - Pour les achats de grades ou Robux, conseille brièvement de demander l'accord d'un parent.
 - N'invente pas de commandes, liens ou mises à jour récentes non confirmées.
 - Refus poli si on te demande des infos privées, exploits/triche ou du code malveillant.`
@@ -108,7 +108,7 @@ app.post("/api/chat", rateLimit, async (req, res) => {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPTS[lang] }] },
           contents,
-          generationConfig: { temperature: 0.85, maxOutputTokens: 350 }
+          generationConfig: { temperature: 0.7, maxOutputTokens: 350 }
         })
       }
     );
@@ -122,9 +122,10 @@ app.post("/api/chat", rateLimit, async (req, res) => {
     }
 
     const data = await r.json();
-    const reply =
+    const rawReply =
       data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim() ||
       (lang === "fr" ? "Je n'ai pas pu générer de réponse." : "I could not generate a response.");
+    const reply = rawReply.replace(/\*\*/g, "");
 
     res.json({ reply });
   } catch (err) {
