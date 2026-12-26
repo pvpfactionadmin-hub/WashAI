@@ -158,6 +158,8 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
 </div>
 
 <script>
+const API_URL = "https://washai-1.onrender.com/api/chat";
+
 const I18N = {
   en: {
     title: "Washiez Help",
@@ -257,7 +259,7 @@ async function ask(question) {
   sendBtn.disabled = true;
 
   try {
-    const res = await fetch("/api/chat", {
+    const res = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
