@@ -6,38 +6,55 @@
 <title>Washiez Help</title>
 <style>
 :root{
-  --bg-grad:linear-gradient(135deg, #1d4ed8 0%, #2563eb 42%, #991b1b 78%, #dc2626 100%);
-  --surface:rgba(255,255,255,.94);
-  --surface-2:#f4f7fb;
-  --border:#dce5f0;
+  --bg-grad:linear-gradient(135deg, #1e3a8a 0%, #2563eb 38%, #7f1d1d 74%, #dc2626 100%);
+  --surface:rgba(255,255,255,.95);
+  --surface-2:#f3f6fb;
+  --surface-3:#ffffff;
+  --border:#dbe3ee;
   --text:#0f172a;
-  --muted:#64748b;
-  --brand:#2563eb;
-  --brand-2:#dc2626;
+  --muted:#5c6b82;
+  --blue:#2563eb;
+  --red:#dc2626;
   --brand-ink:#ffffff;
-  --accent:#f59e0b;
   --ok:#10b981;
   --bubble-bot:#ffffff;
   --bubble-bot-border:#cbd5e1;
-  --shadow:0 24px 60px -18px rgba(15,23,42,.42);
+  --shadow:0 26px 65px -20px rgba(15,23,42,.48);
   color-scheme:light;
 }
+[data-theme="dark"]{
+  --bg-grad:linear-gradient(135deg, #090e1a 0%, #172554 42%, #450a0a 78%, #7f1d1d 100%);
+  --surface:rgba(13,19,30,.93);
+  --surface-2:#0b111b;
+  --surface-3:#121b2b;
+  --border:#223147;
+  --text:#e8eef7;
+  --muted:#94a3b8;
+  --blue:#3b82f6;
+  --red:#ef4444;
+  --brand-ink:#ffffff;
+  --ok:#34d399;
+  --bubble-bot:#152032;
+  --bubble-bot-border:#2a3c57;
+  --shadow:0 28px 70px -20px rgba(0,0,0,.82);
+  color-scheme:dark;
+}
 @media(prefers-color-scheme:dark){
-  :root{
-    --bg-grad:linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #450a0a 80%, #7f1d1d 100%);
-    --surface:rgba(15,23,34,.92);
-    --surface-2:#0d1420;
-    --border:#233247;
-    --text:#e6edf5;
+  :root:not([data-theme="light"]){
+    --bg-grad:linear-gradient(135deg, #090e1a 0%, #172554 42%, #450a0a 78%, #7f1d1d 100%);
+    --surface:rgba(13,19,30,.93);
+    --surface-2:#0b111b;
+    --surface-3:#121b2b;
+    --border:#223147;
+    --text:#e8eef7;
     --muted:#94a3b8;
-    --brand:#3b82f6;
-    --brand-2:#ef4444;
+    --blue:#3b82f6;
+    --red:#ef4444;
     --brand-ink:#ffffff;
-    --accent:#facc15;
     --ok:#34d399;
-    --bubble-bot:#182436;
-    --bubble-bot-border:#2c3f5b;
-    --shadow:0 26px 65px -18px rgba(0,0,0,.78);
+    --bubble-bot:#152032;
+    --bubble-bot-border:#2a3c57;
+    --shadow:0 28px 70px -20px rgba(0,0,0,.82);
     color-scheme:dark;
   }
 }
@@ -48,46 +65,53 @@ body{
   margin:0;
   background:var(--bg-grad) fixed;
   color:var(--text);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:"Space Grotesk",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   display:flex;justify-content:center;align-items:center;
-  padding:22px 16px;
+  padding:20px 16px;
 }
 
 .app{
   position:relative;
-  width:100%;max-width:780px;height:calc(100dvh - 44px);min-height:540px;
+  width:100%;max-width:840px;height:calc(100dvh - 40px);min-height:560px;
   background:var(--surface);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1px solid var(--border);border-radius:22px;
   box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
 }
-.app::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:3px;
-  background:linear-gradient(90deg, var(--brand), var(--brand-2));
-  z-index:3;pointer-events:none;
+
+.bay-stripe{
+  height:6px;flex:none;
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--blue) 0 12px,
+    rgba(255,255,255,.88) 12px 18px,
+    var(--red) 18px 30px,
+    rgba(255,255,255,.88) 30px 36px
+  );
+  opacity:.95;
 }
 
 header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:15px 20px;border-bottom:1px solid var(--border);
-  background:color-mix(in srgb,var(--surface) 90%,transparent);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .logo{
-  position:relative;
-  width:40px;height:40px;border-radius:12px;
-  background:linear-gradient(135deg, color-mix(in srgb,var(--brand) 22%,transparent), color-mix(in srgb,var(--brand-2) 20%,transparent));
-  border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);
-  display:grid;place-items:center;font-size:19px;flex:none;
+  width:42px;height:42px;border-radius:13px;
+  background:linear-gradient(135deg, var(--blue), var(--red));
+  color:#fff;
+  display:grid;place-items:center;font-size:20px;flex:none;
+  box-shadow:0 8px 20px -8px rgba(37,99,235,.65);
 }
 .title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-h1{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
+h1{margin:0;font-size:16px;font-weight:750;letter-spacing:-.02em}
 .live-pill{
   display:inline-flex;align-items:center;gap:5px;
-  font-size:11px;font-weight:600;color:var(--ok);
+  font-size:11px;font-weight:650;color:var(--ok);
   background:color-mix(in srgb,var(--ok) 12%,transparent);
   border:1px solid color-mix(in srgb,var(--ok) 28%,transparent);
-  padding:1px 7px;border-radius:999px;
+  padding:2px 8px;border-radius:999px;
 }
 .live-dot{
   width:6px;height:6px;border-radius:50%;background:var(--ok);
@@ -95,27 +119,27 @@ h1{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
 }
 .sub{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
 
-.header-right{display:flex;align-items:center;gap:8px}
-.lang-switch{
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{
   display:inline-flex;padding:3px;border-radius:10px;
   background:var(--surface-2);border:1px solid var(--border);
 }
-.lang-btn{
+.seg-btn{
   border:0;background:transparent;color:var(--muted);
-  font:inherit;font-size:12px;font-weight:650;padding:4px 10px;border-radius:7px;
+  font:inherit;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:7px;
   cursor:pointer;transition:background .15s,color .15s,transform .12s;
 }
-.lang-btn:active{transform:scale(.96)}
-.lang-btn.active{
-  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+.seg-btn:active{transform:scale(.96)}
+.seg-btn.active{
+  background:linear-gradient(135deg,var(--blue),var(--red));
   color:var(--brand-ink);
 }
 
 #chat{
-  flex:1;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:14px;
+  flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;
   background:
-    radial-gradient(620px 300px at 12% 0%, color-mix(in srgb,var(--brand) 12%,transparent), transparent 65%),
-    radial-gradient(620px 300px at 88% 100%, color-mix(in srgb,var(--brand-2) 12%,transparent), transparent 65%),
+    radial-gradient(640px 280px at 8% 0%, color-mix(in srgb,var(--blue) 13%,transparent), transparent 65%),
+    radial-gradient(640px 280px at 92% 100%, color-mix(in srgb,var(--red) 13%,transparent), transparent 65%),
     var(--surface-2);
   scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 35%,transparent) transparent;
 }
@@ -127,30 +151,28 @@ h1{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
 
 .msg-wrap{
   display:flex;flex-direction:column;gap:4px;
-  max-width:min(82%,560px);
+  max-width:min(82%,580px);
   animation:msgIn .22s cubic-bezier(.2,.8,.2,1) both;
 }
 .msg-wrap.bot{align-self:flex-start}
 .msg-wrap.user{align-self:flex-end}
 
 .msg{
-  position:relative;
   padding:12px 16px;border-radius:20px;
-  font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;
-  white-space:pre-wrap;
+  font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;
 }
 .msg.bot{
   background:var(--bubble-bot);
   border:1px solid var(--bubble-bot-border);
+  border-left:4px solid var(--blue);
   border-bottom-left-radius:6px;
-  box-shadow:0 6px 18px -12px rgba(15,23,42,.22);
+  box-shadow:0 8px 20px -14px rgba(15,23,42,.25);
 }
 .msg.user{
-  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  background:linear-gradient(135deg,var(--blue),var(--red));
   color:var(--brand-ink);
-  border:1px solid rgba(255,255,255,.16);
-  border-bottom-right-radius:6px;font-weight:500;
-  box-shadow:0 10px 24px -10px rgba(37,99,235,.55);
+  border-bottom-right-radius:6px;font-weight:550;
+  box-shadow:0 12px 24px -12px rgba(37,99,235,.55);
 }
 .msg.typing{
   display:inline-flex;align-items:center;gap:6px;
@@ -178,24 +200,67 @@ h1{margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.015em}
 .msg-wrap.bot:hover .copy-btn,
 .msg-wrap.bot:focus-within .copy-btn,
 .copy-btn.copied{opacity:1;pointer-events:auto}
-.copy-btn:hover{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--text)}
+.copy-btn:hover{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--text)}
 
 .controls{
-  padding:12px 18px 16px;border-top:1px solid var(--border);
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  padding:12px 18px 15px;border-top:1px solid var(--border);
+  background:color-mix(in srgb,var(--surface) 94%,transparent);
 }
-#chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.chip{
-  padding:6px 12px;font-size:12.5px;font-weight:500;border-radius:999px;
-  background:var(--surface-2);color:var(--text);border:1px solid var(--border);
-  cursor:pointer;transition:transform .12s,border-color .15s,background .15s;
+
+.deck-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:8px;
 }
-.chip:hover{
-  transform:translateY(-1px);
-  border-color:var(--brand);
-  background:color-mix(in srgb,var(--brand) 10%,var(--surface-2));
+.deck-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab-btn{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--muted);
+  font:inherit;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
+  cursor:pointer;transition:all .14s;
 }
-.chip:active{transform:translateY(0) scale(.98)}
+.tab-btn.active{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,var(--blue),var(--red));
+}
+.toggle-deck{
+  border:0;background:none;color:var(--muted);font:inherit;font-size:11.5px;
+  cursor:pointer;padding:2px 6px;border-radius:6px;
+}
+.toggle-deck:hover{color:var(--text);background:var(--surface-2)}
+
+#cards{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:8px;
+  margin-bottom:11px;
+}
+#cards.collapsed{display:none}
+.card-btn{
+  text-align:left;
+  display:flex;align-items:center;gap:10px;
+  padding:9px 11px;border-radius:12px;
+  background:var(--surface-3);border:1px solid var(--border);
+  color:var(--text);font:inherit;cursor:pointer;
+  transition:transform .13s,border-color .15s,box-shadow .15s;
+}
+.card-btn:hover{
+  transform:translateY(-2px);
+  border-color:var(--blue);
+  box-shadow:0 8px 18px -12px color-mix(in srgb,var(--blue) 55%,transparent);
+}
+.card-btn:nth-child(even):hover{
+  border-color:var(--red);
+  box-shadow:0 8px 18px -12px color-mix(in srgb,var(--red) 55%,transparent);
+}
+.card-icon{
+  width:30px;height:30px;border-radius:9px;flex:none;
+  display:grid;place-items:center;font-size:15px;
+  background:color-mix(in srgb,var(--blue) 12%,transparent);
+}
+.card-btn:nth-child(even) .card-icon{
+  background:color-mix(in srgb,var(--red) 12%,transparent);
+}
+.card-title{display:block;font-size:12.5px;font-weight:700;line-height:1.2}
+.card-sub{display:block;font-size:11px;color:var(--muted);line-height:1.25;margin-top:2px}
 
 form{display:flex;gap:8px;align-items:center}
 input{
@@ -205,17 +270,16 @@ input{
 }
 input::placeholder{color:var(--muted)}
 input:focus{
-  outline:none;border-color:var(--brand);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent);
+  outline:none;border-color:var(--blue);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent);
 }
 .btn-send{
   height:44px;padding:0 20px;border-radius:999px;border:0;
-  background:linear-gradient(135deg,var(--brand),var(--brand-2));
-  color:var(--brand-ink);font:inherit;font-size:14px;font-weight:650;
+  background:linear-gradient(135deg,var(--blue),var(--red));
+  color:var(--brand-ink);font:inherit;font-size:14px;font-weight:700;
   cursor:pointer;transition:transform .12s,filter .15s;
 }
-.btn-send:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
-.btn-send:active:not(:disabled){transform:translateY(0) scale(.98)}
+.btn-send:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
 .btn-send:disabled{opacity:.5;cursor:not-allowed}
 
 .footer{
@@ -227,12 +291,11 @@ nav a{
   color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;
   transition:color .15s,border-color .15s;
 }
-nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
+nav a:hover{color:var(--text);border-bottom-color:var(--red)}
 .footer-right{display:flex;align-items:center;gap:12px}
 .count{font-variant-numeric:tabular-nums}
 .btn-clear{
   background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;
-  transition:color .15s;
 }
 .btn-clear:hover{color:var(--text);text-decoration:underline}
 
@@ -248,8 +311,8 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
   0%,100%{opacity:1;transform:scale(1)}
   50%{opacity:.45;transform:scale(.82)}
 }
-@media(prefers-reduced-motion:reduce){
-  .msg-wrap,.dots span,.live-dot,.chip,.btn-send,.lang-btn{animation:none!important;transition:none!important}
+@media(max-width:700px){
+  #cards{grid-template-columns:repeat(2, minmax(0, 1fr))}
 }
 @media(max-width:600px){
   body{padding:0;background:var(--surface-2)}
@@ -260,6 +323,7 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
 </head>
 <body>
 <div class="app">
+  <div class="bay-stripe" aria-hidden="true"></div>
   <header>
     <div class="brand">
       <div class="logo" aria-hidden="true">🚗</div>
@@ -272,9 +336,14 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
       </div>
     </div>
     <div class="header-right">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button class="lang-btn active" type="button" data-lang="en">EN</button>
-        <button class="lang-btn" type="button" data-lang="fr">FR</button>
+      <div class="seg" role="group" aria-label="Theme">
+        <button class="seg-btn" type="button" data-theme="auto">Auto</button>
+        <button class="seg-btn" type="button" data-theme="light">Light</button>
+        <button class="seg-btn" type="button" data-theme="dark">Dark</button>
+      </div>
+      <div class="seg" role="group" aria-label="Language">
+        <button class="seg-btn active" type="button" data-lang="en">EN</button>
+        <button class="seg-btn" type="button" data-lang="fr">FR</button>
       </div>
     </div>
   </header>
@@ -282,11 +351,20 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
   <main id="chat" aria-live="polite"></main>
 
   <div class="controls">
-    <div id="chips"></div>
+    <div class="deck-head">
+      <div class="deck-tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="wash">Wash & Ops</button>
+        <button class="tab-btn" type="button" data-tab="careers">Careers</button>
+      </div>
+      <button class="toggle-deck" id="toggle-deck" type="button">Hide cards</button>
+    </div>
+    <div id="cards"></div>
+
     <form id="form">
       <input id="q" aria-label="Ask a question about Washiez…" placeholder="Ask a question about Washiez…" autocomplete="off">
       <button class="btn-send" id="send" type="submit">Send</button>
     </form>
+
     <div class="footer">
       <nav aria-label="Washiez links">
         <a id="link-play" href="https://www.roblox.com/games/6764533218/Washiez" target="_blank" rel="noopener">Play</a>
@@ -318,16 +396,24 @@ const I18N = {
     copy: "Copy",
     copied: "Copied",
     msgUnit: "msg",
+    hideCards: "Hide cards",
+    showCards: "Show cards",
+    tabWash: "Wash & Ops",
+    tabCareers: "Careers",
     errorNet: "Network error. Please try again in a moment.",
     fallback: "Response unavailable right now.",
-    suggestions: [
-      "Wash my car",
-      "Become an employee",
-      "Rank up",
-      "Cafe and gas",
-      "Contact staff",
-      "Jail"
-    ]
+    decks: {
+      wash: [
+        { icon: "🧼", title: "Wash my car", sub: "Tunnels & tickets", prompt: "Wash my car" },
+        { icon: "☕", title: "Cafe & gas", sub: "Drinks & fuel", prompt: "Cafe and gas" },
+        { icon: "🚨", title: "Jail", sub: "Rules & release", prompt: "Jail" }
+      ],
+      careers: [
+        { icon: "🪪", title: "Become employee", sub: "Application Center", prompt: "Become an employee" },
+        { icon: "📈", title: "Rank up", sub: "Sessions & points", prompt: "Rank up" },
+        { icon: "🎧", title: "Contact staff", sub: "Support & tickets", prompt: "Contact staff" }
+      ]
+    }
   },
   fr: {
     title: "Aide Washiez",
@@ -341,16 +427,24 @@ const I18N = {
     copy: "Copier",
     copied: "Copié",
     msgUnit: "msg",
+    hideCards: "Masquer cartes",
+    showCards: "Afficher cartes",
+    tabWash: "Lavage & Ops",
+    tabCareers: "Carrières",
     errorNet: "Erreur réseau. Réessaie dans un instant.",
     fallback: "Réponse indisponible pour le moment.",
-    suggestions: [
-      "Laver ma voiture",
-      "Devenir employé",
-      "Monter en grade",
-      "Café et essence",
-      "Contacter le staff",
-      "Prison"
-    ]
+    decks: {
+      wash: [
+        { icon: "🧼", title: "Laver ma voiture", sub: "Tunnels & tickets", prompt: "Laver ma voiture" },
+        { icon: "☕", title: "Café & essence", sub: "Boissons & pompe", prompt: "Café et essence" },
+        { icon: "🚨", title: "Prison", sub: "Règles & sanctions", prompt: "Prison" }
+      ],
+      careers: [
+        { icon: "🪪", title: "Devenir employé", sub: "Candidature", prompt: "Devenir employé" },
+        { icon: "📈", title: "Monter en grade", sub: "Sessions & points", prompt: "Monter en grade" },
+        { icon: "🎧", title: "Contacter le staff", sub: "Aide & modération", prompt: "Contacter le staff" }
+      ]
+    }
   }
 };
 
@@ -368,15 +462,26 @@ const WELCOMES = {
 };
 
 let lang = localStorage.getItem("washai_lang") === "fr" ? "fr" : "en";
+let theme = localStorage.getItem("washai_theme") || "auto";
+let activeTab = "wash";
 
 const chat = document.getElementById("chat");
-const chipsEl = document.getElementById("chips");
+const cardsEl = document.getElementById("cards");
+const toggleDeckBtn = document.getElementById("toggle-deck");
 const form = document.getElementById("form");
 const input = document.getElementById("q");
 const sendBtn = document.getElementById("send");
 const countEl = document.getElementById("count");
 const history = [];
 let messageCount = 0;
+
+function applyTheme() {
+  if (theme === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", theme);
+  document.querySelectorAll("[data-theme]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.theme === theme);
+  });
+}
 
 function formatTime() {
   return new Date().toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-US", {
@@ -458,6 +563,20 @@ function addMsg(text, role, { isTyping = false, withCopy = false } = {}) {
   return wrap;
 }
 
+function renderCards() {
+  const t = I18N[lang];
+  const items = t.decks[activeTab] || t.decks.wash;
+  cardsEl.textContent = "";
+  for (const item of items) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "card-btn";
+    b.innerHTML = `<span class="card-icon" aria-hidden="true">${item.icon}</span><span><span class="card-title">${item.title}</span><span class="card-sub">${item.sub}</span></span>`;
+    b.onclick = () => ask(item.prompt);
+    cardsEl.appendChild(b);
+  }
+}
+
 function renderLang() {
   const t = I18N[lang];
   document.documentElement.lang = lang;
@@ -470,21 +589,19 @@ function renderLang() {
   document.getElementById("link-site").textContent = t.site;
   input.placeholder = t.placeholder;
   input.setAttribute("aria-label", t.placeholder);
+  toggleDeckBtn.textContent = cardsEl.classList.contains("collapsed") ? t.showCards : t.hideCards;
   updateCount();
 
-  document.querySelectorAll(".lang-btn").forEach(btn => {
+  document.querySelectorAll("[data-lang]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lang === lang);
   });
 
-  chipsEl.textContent = "";
-  for (const label of t.suggestions) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip";
-    b.textContent = label;
-    b.onclick = () => ask(label);
-    chipsEl.appendChild(b);
-  }
+  document.querySelectorAll(".tab-btn").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.tab === activeTab);
+    tab.textContent = tab.dataset.tab === "wash" ? t.tabWash : t.tabCareers;
+  });
+
+  renderCards();
 }
 
 async function ask(question) {
@@ -519,7 +636,7 @@ async function ask(question) {
   }
 }
 
-document.querySelectorAll(".lang-btn").forEach(btn => {
+document.querySelectorAll("[data-lang]").forEach(btn => {
   btn.onclick = () => {
     if (btn.dataset.lang === lang) return;
     lang = btn.dataset.lang;
@@ -528,6 +645,26 @@ document.querySelectorAll(".lang-btn").forEach(btn => {
     welcome();
   };
 });
+
+document.querySelectorAll("[data-theme]").forEach(btn => {
+  btn.onclick = () => {
+    theme = btn.dataset.theme;
+    try { localStorage.setItem("washai_theme", theme); } catch {}
+    applyTheme();
+  };
+});
+
+document.querySelectorAll(".tab-btn").forEach(tab => {
+  tab.onclick = () => {
+    activeTab = tab.dataset.tab;
+    renderLang();
+  };
+});
+
+toggleDeckBtn.onclick = () => {
+  const collapsed = cardsEl.classList.toggle("collapsed");
+  toggleDeckBtn.textContent = collapsed ? I18N[lang].showCards : I18N[lang].hideCards;
+};
 
 form.onsubmit = e => {
   e.preventDefault();
@@ -547,6 +684,7 @@ function welcome() {
 }
 
 document.getElementById("clear").onclick = welcome;
+applyTheme();
 renderLang();
 welcome();
 </script>
