@@ -4,42 +4,72 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-app.use(express.json({ limit: "16kb" }));
-app.use(express.static(path.join(__dirname, "public")));
 
-const SYSTEM_PROMPT = `Tu es l'assistant d'un site de fan NON OFFICIEL pour le jeu Roblox Washiez.
-Réponds en français, de façon claire, courte et utile.
+app.use(express.json({ limit: "16kb" }));
+app.use(express.static(__dirname, { index: false }));
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+const SYSTEM_PROMPTS = {
+  en: `You are the assistant of an UNOFFICIAL fan site for the Roblox game Washiez.
+Reply ONLY in English, clearly, briefly, and helpfully.
+Rules:
+- Remind users when relevant that this is not official support.
+- For rank purchases or Robux, advise asking a parent's permission.
+- Do not invent commands, links, or unconfirmed recent updates.
+- Politely refuse requests for private info, exploits/cheats, or malicious code.`,
+
+  fr: `Tu es l'assistant d'un site de fan NON OFFICIEL pour le jeu Roblox Washiez.
+Réponds UNIQUEMENT en français, de façon claire, courte et utile.
 Règles :
 - Rappelle en cas de doute que ce n'est pas un support officiel.
-- Pour les achats de grades / Robux, conseille de demander l'accord d'un parent.
+- Pour les achats de grades ou Robux, conseille de demander l'accord d'un parent.
 - N'invente pas de commandes, liens ou mises à jour récentes non confirmées.
-- Refus poli si on te demande des infos privées, exploits/triche ou du code malveillant.`;
+- Refus poli si on te demande des infos privées, exploits/triche ou du code malveillant.`
+};
 
-// Rate-limit léger en mémoire par IP
+// Lightweight in-memory rate limit per IP
 const hits = new Map();
 function rateLimit(req, res, next) {
   const ip = req.headers["x-forwarded-for"]?.split(",")[0]?.trim() || req.ip || "local";
   const now = Date.now();
   const arr = (hits.get(ip) || []).filter(t => now - t < 60_000);
-  if (arr.length >= 20) return res.status(429).json({ reply: "Trop de requêtes, attends une minute." });
+  if (arr.length >= 20) {
+    const isFr = req.body?.lang === "fr";
+    return res.status(429).json({
+      reply: isFr ? "Trop de requêtes, attends une minute." : "Too many requests, please wait a minute."
+    });
+  }
   arr.push(now);
   hits.set(ip, arr);
   next();
 }
 
 app.post("/api/chat", rateLimit, async (req, res) => {
+  const lang = req.body?.lang === "fr" ? "fr" : "en";
   const message = String(req.body?.message || "").trim();
-  if (!message) return res.status(400).json({ reply: "Message vide." });
+
+  if (!message) {
+    return res.status(400).json({ reply: lang === "fr" ? "Message vide." : "Empty message." });
+  }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ reply: "Clé Gemini non configurée sur le serveur." });
+    return res.status(500).json({
+      reply: lang === "fr" ? "Clé Gemini non configurée sur le serveur." : "Gemini API key not configured on server."
+    });
   }
 
   const rawHistory = Array.isArray(req.body?.history) ? req.body.history.slice(-8) : [];
   const contents = rawHistory
     .filter(m => (m?.role === "user" || m?.role === "model") && typeof m?.text === "string")
     .map(m => ({ role: m.role, parts: [{ text: m.text.slice(0, 1000) }] }));
+
+  if (!contents.length || contents[contents.length - 1].role !== "user") {
+    contents.push({ role: "user", parts: [{ text: message.slice(0, 1000) }] });
+  }
 
   try {
     const r = await fetch(
@@ -51,7 +81,7 @@ app.post("/api/chat", rateLimit, async (req, res) => {
           "x-goog-api-key": apiKey
         },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPTS[lang] }] },
           contents,
           generationConfig: { temperature: 0.4, maxOutputTokens: 350 }
         })
@@ -59,17 +89,21 @@ app.post("/api/chat", rateLimit, async (req, res) => {
     );
 
     if (!r.ok) {
-      return res.status(502).json({ reply: "Gemini est temporairement indisponible." });
+      return res.status(502).json({
+        reply: lang === "fr" ? "Gemini est temporairement indisponible." : "Gemini is temporarily unavailable."
+      });
     }
 
     const data = await r.json();
     const reply =
       data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim() ||
-      "Je n'ai pas pu générer de réponse.";
+      (lang === "fr" ? "Je n'ai pas pu générer de réponse." : "I could not generate a response.");
 
     res.json({ reply });
   } catch {
-    res.status(500).json({ reply: "Erreur côté serveur." });
+    res.status(500).json({
+      reply: lang === "fr" ? "Erreur côté serveur." : "Server error."
+    });
   }
 });
 
