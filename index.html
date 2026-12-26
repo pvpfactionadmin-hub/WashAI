@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Washiez Help — Fan Assistant</title>
+<title>Washiez Help</title>
 <style>
 :root{
   --bg:#f3f6f9;--surface:#ffffff;--surface-2:#f8fafc;--border:#e2e8f0;
@@ -54,12 +54,6 @@ h1{margin:0;font-size:15px;font-weight:650;letter-spacing:-.01em}
   font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;cursor:pointer;
 }
 .lang-btn.active{background:var(--brand);color:var(--brand-ink)}
-.badge{
-  display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
-  padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);
-  white-space:nowrap;
-}
-.dot{width:7px;height:7px;border-radius:50%;background:#10b981}
 #chat{
   flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;
   background:var(--surface-2);
@@ -67,7 +61,7 @@ h1{margin:0;font-size:15px;font-weight:650;letter-spacing:-.01em}
 .msg{
   max-width:min(82%,560px);padding:11px 14px;border-radius:14px;
   font-size:14.5px;line-height:1.5;overflow-wrap:anywhere;
-  border:1px solid transparent;
+  border:1px solid transparent;white-space:pre-wrap;
 }
 .msg.bot{
   align-self:flex-start;background:var(--bubble-bot);border-color:var(--border);
@@ -114,7 +108,6 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
 @media(max-width:600px){
   body{padding:0}
   .app{height:100dvh;border-radius:0;border:0}
-  .badge{display:none}
 }
 </style>
 </head>
@@ -125,7 +118,7 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
       <div class="logo" aria-hidden="true">🚗</div>
       <div>
         <h1 id="title">Washiez Help</h1>
-        <p class="sub" id="subtitle">Unofficial fan assistant · Roblox</p>
+        <p class="sub" id="subtitle">Roblox Washiez Assistant</p>
       </div>
     </div>
     <div class="header-right">
@@ -133,7 +126,6 @@ nav a:hover{color:var(--text);border-bottom-color:var(--accent)}
         <button class="lang-btn active" type="button" data-lang="en">EN</button>
         <button class="lang-btn" type="button" data-lang="fr">FR</button>
       </div>
-      <div class="badge"><span class="dot" aria-hidden="true"></span>Gemini</div>
     </div>
   </header>
 
@@ -163,14 +155,14 @@ const API_URL = "https://washai-1.onrender.com/api/chat";
 const I18N = {
   en: {
     title: "Washiez Help",
-    subtitle: "Unofficial fan assistant · Roblox",
+    subtitle: "Roblox Washiez Assistant",
     placeholder: "Ask a question about Washiez…",
     send: "Send",
     clear: "Clear",
     play: "Play",
     site: "Official site",
     typing: "Thinking…",
-    welcome: "Hi! Ask your question about Washiez or pick a shortcut.",
+    welcome: "Hey! 👋 Welcome to Washiez Help! Ask me anything about the game or pick a shortcut below.",
     errorNet: "Network error. Please try again in a moment.",
     fallback: "Response unavailable right now.",
     suggestions: [
@@ -184,14 +176,14 @@ const I18N = {
   },
   fr: {
     title: "Aide Washiez",
-    subtitle: "Assistant fan non officiel · Roblox",
+    subtitle: "Assistant Roblox Washiez",
     placeholder: "Pose une question sur Washiez…",
     send: "Envoyer",
     clear: "Effacer",
     play: "Jouer",
     site: "Site officiel",
     typing: "Réflexion…",
-    welcome: "Salut ! Pose ta question sur Washiez ou choisis un raccourci.",
+    welcome: "Salut ! 👋 Bienvenue sur Aide Washiez ! Pose ta question sur le jeu ou choisis un raccourci ci-dessous.",
     errorNet: "Erreur réseau. Réessaie dans un instant.",
     fallback: "Réponse indisponible pour le moment.",
     suggestions: [
