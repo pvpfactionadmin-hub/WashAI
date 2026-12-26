@@ -106,8 +106,11 @@ app.post("/api/chat", rateLimit, async (req, res) => {
     );
 
     if (!r.ok) {
+      const errText = await r.text().catch(() => "");
+      console.error("Gemini error:", r.status, errText);
       return res.status(502).json({
-        reply: lang === "fr" ? "Gemini est temporairement indisponible." : "Gemini is temporarily unavailable."
+        reply: lang === "fr" ? "Gemini est temporairement indisponible." : "Gemini is temporarily unavailable.",
+        debugStatus: r.status
       });
     }
 
@@ -117,7 +120,8 @@ app.post("/api/chat", rateLimit, async (req, res) => {
       (lang === "fr" ? "Je n'ai pas pu générer de réponse." : "I could not generate a response.");
 
     res.json({ reply });
-  } catch {
+  } catch (err) {
+    console.error("Server error:", err);
     res.status(500).json({
       reply: lang === "fr" ? "Erreur côté serveur." : "Server error."
     });
