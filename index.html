@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
 <title>Washiez — Desk Logbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -498,13 +499,13 @@ const TXT = {
     netErr: "Connection failed. Try again shortly.",
     fallback: "Empty reply.",
     stampLabel: "SESSION",
-    help: "/help — list commands\n/tickets — Regular, Extra, Deluxe\n/shift — quick staff checklist\n/lang en|fr — switch language\n/theme auto|light|dark — switch paper\n/clear — reset log",
-    tickets: "Tickets: Regular (base), Extra (deep wash), Deluxe (full finish).",
-    shift: "Staff checklist: greet lanes clearly, verify tickets, keep queue moving, escalate policy issues.",
+    help: "/help — list commands\n/tickets — Regular, Extra, Deluxe car-wash packages\n/shift — quick staff checklist\n/lang en|fr — switch language\n/theme auto|light|dark — switch paper\n/clear — reset log",
+    tickets: "Car-wash packages: Regular (base), Extra (deep wash), Deluxe (full finish) — not support tickets.",
+    shift: "Staff checklist: greet lanes clearly, verify car-wash packages, keep queue moving, escalate policy issues.",
     unknown: "Unknown command. Try /help.",
     players: [
       { label: "Wash my car", tag: "PLY", prompt: "Wash my car" },
-      { label: "Ticket tiers", tag: "PLY", prompt: "Explain Regular, Extra, and Deluxe tickets" },
+      { label: "Ticket tiers", tag: "PLY", prompt: "In the Roblox Washiez car wash game, explain the Regular, Extra, and Deluxe wash tickets (not support tickets)." },
       { label: "Cafe & gas", tag: "PLY", prompt: "Cafe and gas" },
       { label: "Jail & rules", tag: "PLY", prompt: "Jail" }
     ],
@@ -523,8 +524,8 @@ const TXT = {
       { label: "Reset", tag: "/clear", prompt: "/clear" }
     ],
     welcomes: [
-      "Welcome to Washiez — open for players and staff. Regular, Extra, or Deluxe ticket?",
-      "Desk ready. Need guest help or staff guidance — Regular, Extra, or Deluxe?"
+      "Welcome to Washiez — open for players and staff. Regular, Extra, or Deluxe wash package?",
+      "Desk ready. Need guest help or staff guidance — Regular, Extra, or Deluxe wash package?"
     ]
   },
   fr: {
@@ -553,13 +554,13 @@ const TXT = {
     netErr: "Connexion impossible, réessaie dans un instant.",
     fallback: "Réponse vide.",
     stampLabel: "SESSION",
-    help: "/help — commandes\n/tickets — Regular, Extra, Deluxe\n/shift — rappel rapide staff\n/lang en|fr — langue\n/theme auto|light|dark — thème\n/clear — effacer",
-    tickets: "Tickets : Regular (base), Extra (approfondi), Deluxe (complet).",
-    shift: "Rappel staff : accueil clair aux voies, contrôle des tickets, fluidité de file, escalade si besoin.",
+    help: "/help — commandes\n/tickets — formules lavage Regular, Extra, Deluxe\n/shift — rappel rapide staff\n/lang en|fr — langue\n/theme auto|light|dark — thème\n/clear — effacer",
+    tickets: "Formules de lavage : Regular (base), Extra (approfondi), Deluxe (complet) — pas des tickets de support.",
+    shift: "Rappel staff : accueil clair aux voies, contrôle des formules de lavage, fluidité de file, escalade si besoin.",
     unknown: "Commande inconnue. Essaie /help.",
     players: [
       { label: "Laver ma voiture", tag: "PLY", prompt: "Laver ma voiture" },
-      { label: "Offres tickets", tag: "PLY", prompt: "Explique les tickets Regular, Extra et Deluxe" },
+      { label: "Offres tickets", tag: "PLY", prompt: "Dans le jeu Roblox Washiez, explique les formules de lavage Regular, Extra et Deluxe (pas des tickets de support)." },
       { label: "Café & essence", tag: "PLY", prompt: "Café et essence" },
       { label: "Prison & règles", tag: "PLY", prompt: "Prison" }
     ],
@@ -578,8 +579,8 @@ const TXT = {
       { label: "Effacer", tag: "/clear", prompt: "/clear" }
     ],
     welcomes: [
-      "Bienvenue chez Washiez — comptoir ouvert aux joueurs et au staff. Regular, Extra ou Deluxe ?",
-      "Voie prête. Besoin d'aide joueur ou d'un repère staff — Regular, Extra ou Deluxe ?"
+      "Bienvenue chez Washiez — comptoir ouvert aux joueurs et au staff. Formule Regular, Extra ou Deluxe ?",
+      "Voie prête. Besoin d'aide joueur ou d'un repère staff — formule Regular, Extra ou Deluxe ?"
     ]
   }
 };
