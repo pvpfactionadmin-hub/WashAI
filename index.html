@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Washiez — Logbook</title>
+<title>Washiez — Desk Logbook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -61,19 +61,20 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 288px minmax(0, 1fr);
   height: 100dvh;
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
+/* Colonne gauche : registre joueurs & staff */
 .sidebar {
   border-right: 1px solid var(--rule);
   background: var(--panel);
   padding: 24px 20px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   overflow-y: auto;
 }
 
@@ -174,8 +175,9 @@ body {
 .index-item:hover { color: var(--accent); }
 .index-item code {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--muted);
+  flex: none;
 }
 .index-empty {
   padding: 10px 2px;
@@ -203,6 +205,7 @@ body {
   text-underline-offset: 3px;
 }
 
+/* Colonne droite : fil éditorial */
 .main {
   display: flex;
   flex-direction: column;
@@ -274,7 +277,7 @@ body {
   padding: 4px 10px;
   border-radius: 2px;
   transform: rotate(-1.2deg);
-  opacity: 0.9;
+  opacity: 0.92;
 }
 .stamp-date {
   font-family: "IBM Plex Mono", monospace;
@@ -284,7 +287,7 @@ body {
 
 .entry {
   display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
+  grid-template-columns: 74px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }
@@ -385,7 +388,7 @@ body {
   .sidebar-foot { flex-direction: row; flex-wrap: wrap; gap: 14px; }
   .main { height: auto; min-height: 72dvh; }
   .stream-head, #stream, .composer { padding-left: 18px; padding-right: 18px; }
-  .entry { grid-template-columns: 44px minmax(0, 1fr); }
+  .entry { grid-template-columns: 58px minmax(0, 1fr); }
   .stamp-wrap { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
 </style>
@@ -394,9 +397,9 @@ body {
 <div class="layout">
   <aside class="sidebar">
     <div class="masthead">
-      <div class="kicker">Washiez // Bay Notes</div>
+      <div class="kicker" id="kicker">Washiez // Players & Staff</div>
       <h1 id="title">Washiez</h1>
-      <p id="subtitle">Station & staff logbook</p>
+      <p id="subtitle">Players & staff desk</p>
     </div>
 
     <div class="index-search">
@@ -422,8 +425,13 @@ body {
     </div>
 
     <div>
-      <div class="section-label" id="lbl-topics">Topics</div>
-      <div class="index-list" id="topics"></div>
+      <div class="section-label" id="lbl-players">Players</div>
+      <div class="index-list" id="players"></div>
+    </div>
+
+    <div>
+      <div class="section-label" id="lbl-staff">Staff</div>
+      <div class="index-list" id="staff"></div>
     </div>
 
     <div>
@@ -443,6 +451,7 @@ body {
     <div class="stream-head">
       <div><strong id="status">LIVE</strong> · <span id="count">00 entries</span></div>
       <div class="head-actions">
+        <button class="link-btn" id="export" type="button">Export .txt</button>
         <button class="link-btn" id="clear" type="button">Reset log</button>
       </div>
     </div>
@@ -451,10 +460,10 @@ body {
 
     <div class="composer">
       <form id="form">
-        <input id="q" autocomplete="off" placeholder="Write a note or /help…">
+        <input id="q" autocomplete="off" placeholder="Ask as a player or staff, or type /help…">
         <button id="send" type="submit">Post</button>
       </form>
-      <div class="hint" id="hint">/help · /tickets · /lang en|fr · /theme auto|light|dark · /clear</div>
+      <div class="hint" id="hint">/help · /tickets · /shift · /lang en|fr · /theme auto|light|dark · /clear</div>
     </div>
   </div>
 </div>
@@ -464,95 +473,113 @@ const API_URL = "https://washai-1.onrender.com/api/chat";
 
 const TXT = {
   en: {
+    kicker: "Washiez // Players & Staff",
     title: "Washiez",
-    subtitle: "Station & staff logbook",
+    subtitle: "Players & staff desk",
     lblFilter: "Filter index",
-    filterPlaceholder: "Search topic or /cmd…",
+    filterPlaceholder: "Player, staff or /cmd…",
     noMatch: "No match.",
     lblLang: "Language",
     lblTheme: "Paper",
-    lblTopics: "Topics",
+    lblPlayers: "Players",
+    lblStaff: "Staff",
     lblCmds: "Commands",
     status: "LIVE",
     play: "Play Washiez ↗",
     site: "washiez.com ↗",
+    exportBtn: "Export .txt",
     clear: "Reset log",
-    placeholder: "Write a note or /help…",
+    placeholder: "Ask as a player or staff, or type /help…",
     send: "Post",
-    hint: "/help · /tickets · /lang en|fr · /theme auto|light|dark · /clear",
+    hint: "/help · /tickets · /shift · /lang en|fr · /theme auto|light|dark · /clear",
     copy: "copy",
     copied: "copied",
     thinking: "…",
     netErr: "Connection failed. Try again shortly.",
     fallback: "Empty reply.",
     stampLabel: "SESSION",
-    help: "/help — list commands\n/tickets — Regular, Extra, Deluxe\n/lang en|fr — switch language\n/theme auto|light|dark — switch paper\n/clear — reset log",
+    help: "/help — list commands\n/tickets — Regular, Extra, Deluxe\n/shift — quick staff checklist\n/lang en|fr — switch language\n/theme auto|light|dark — switch paper\n/clear — reset log",
     tickets: "Tickets: Regular (base), Extra (deep wash), Deluxe (full finish).",
+    shift: "Staff checklist: greet lanes clearly, verify tickets, keep queue moving, escalate policy issues.",
     unknown: "Unknown command. Try /help.",
-    topics: [
-      { label: "Wash my car", tag: "01", prompt: "Wash my car" },
-      { label: "Become an employee", tag: "02", prompt: "Become an employee" },
-      { label: "Rank up", tag: "03", prompt: "Rank up" },
-      { label: "Cafe & gas", tag: "04", prompt: "Cafe and gas" },
-      { label: "Contact staff", tag: "05", prompt: "Contact staff" },
-      { label: "Jail", tag: "06", prompt: "Jail" }
+    players: [
+      { label: "Wash my car", tag: "PLY", prompt: "Wash my car" },
+      { label: "Ticket tiers", tag: "PLY", prompt: "Explain Regular, Extra, and Deluxe tickets" },
+      { label: "Cafe & gas", tag: "PLY", prompt: "Cafe and gas" },
+      { label: "Jail & rules", tag: "PLY", prompt: "Jail" }
+    ],
+    staff: [
+      { label: "Become employee", tag: "STF", prompt: "Become an employee" },
+      { label: "Rank up & trainings", tag: "STF", prompt: "Rank up" },
+      { label: "Lane & shift tips", tag: "STF", prompt: "Give quick staff tips for managing busy wash lanes" },
+      { label: "Contact staff", tag: "STF", prompt: "Contact staff" }
     ],
     cmds: [
       { label: "Help", tag: "/help", prompt: "/help" },
       { label: "Tickets", tag: "/tickets", prompt: "/tickets" },
+      { label: "Shift note", tag: "/shift", prompt: "/shift" },
       { label: "French", tag: "/lang fr", prompt: "/lang fr" },
       { label: "Night", tag: "/theme dark", prompt: "/theme dark" },
       { label: "Reset", tag: "/clear", prompt: "/clear" }
     ],
     welcomes: [
-      "Welcome to Washiez. Regular, Extra, or Deluxe ticket?",
-      "Lane open. Which ticket are we running today — Regular, Extra, or Deluxe?"
+      "Welcome to Washiez — open for players and staff. Regular, Extra, or Deluxe ticket?",
+      "Desk ready. Need guest help or staff guidance — Regular, Extra, or Deluxe?"
     ]
   },
   fr: {
+    kicker: "Washiez // Joueurs & Staff",
     title: "Washiez",
-    subtitle: "Registre station & équipe",
+    subtitle: "Comptoir joueurs & staff",
     lblFilter: "Filtrer l'index",
-    filterPlaceholder: "Rubrique ou /cmd…",
+    filterPlaceholder: "Joueur, staff ou /cmd…",
     noMatch: "Aucun résultat.",
     lblLang: "Langue",
     lblTheme: "Papier",
-    lblTopics: "Rubriques",
+    lblPlayers: "Joueurs",
+    lblStaff: "Staff",
     lblCmds: "Commandes",
     status: "ACTIF",
     play: "Jouer à Washiez ↗",
     site: "washiez.com ↗",
+    exportBtn: "Export .txt",
     clear: "Effacer",
-    placeholder: "Écrire ici ou /help…",
+    placeholder: "Question joueur ou staff, ou /help…",
     send: "Poster",
-    hint: "/help · /tickets · /lang en|fr · /theme auto|light|dark · /clear",
+    hint: "/help · /tickets · /shift · /lang en|fr · /theme auto|light|dark · /clear",
     copy: "copier",
     copied: "copié",
     thinking: "…",
     netErr: "Connexion impossible, réessaie dans un instant.",
     fallback: "Réponse vide.",
     stampLabel: "SESSION",
-    help: "/help — commandes\n/tickets — Regular, Extra, Deluxe\n/lang en|fr — langue\n/theme auto|light|dark — thème\n/clear — effacer",
+    help: "/help — commandes\n/tickets — Regular, Extra, Deluxe\n/shift — rappel rapide staff\n/lang en|fr — langue\n/theme auto|light|dark — thème\n/clear — effacer",
     tickets: "Tickets : Regular (base), Extra (approfondi), Deluxe (complet).",
+    shift: "Rappel staff : accueil clair aux voies, contrôle des tickets, fluidité de file, escalade si besoin.",
     unknown: "Commande inconnue. Essaie /help.",
-    topics: [
-      { label: "Laver ma voiture", tag: "01", prompt: "Laver ma voiture" },
-      { label: "Devenir employé", tag: "02", prompt: "Devenir employé" },
-      { label: "Monter en grade", tag: "03", prompt: "Monter en grade" },
-      { label: "Café & essence", tag: "04", prompt: "Café et essence" },
-      { label: "Contacter le staff", tag: "05", prompt: "Contacter le staff" },
-      { label: "Prison", tag: "06", prompt: "Prison" }
+    players: [
+      { label: "Laver ma voiture", tag: "PLY", prompt: "Laver ma voiture" },
+      { label: "Offres tickets", tag: "PLY", prompt: "Explique les tickets Regular, Extra et Deluxe" },
+      { label: "Café & essence", tag: "PLY", prompt: "Café et essence" },
+      { label: "Prison & règles", tag: "PLY", prompt: "Prison" }
+    ],
+    staff: [
+      { label: "Devenir employé", tag: "STF", prompt: "Devenir employé" },
+      { label: "Grades & trainings", tag: "STF", prompt: "Monter en grade" },
+      { label: "Gestion de file", tag: "STF", prompt: "Donne des conseils rapides pour le staff pendant un rush" },
+      { label: "Contacter le staff", tag: "STF", prompt: "Contacter le staff" }
     ],
     cmds: [
       { label: "Aide", tag: "/help", prompt: "/help" },
       { label: "Tickets", tag: "/tickets", prompt: "/tickets" },
+      { label: "Fiche shift", tag: "/shift", prompt: "/shift" },
       { label: "Anglais", tag: "/lang en", prompt: "/lang en" },
       { label: "Nuit", tag: "/theme dark", prompt: "/theme dark" },
       { label: "Effacer", tag: "/clear", prompt: "/clear" }
     ],
     welcomes: [
-      "Bienvenue chez Washiez. Ticket Regular, Extra ou Deluxe ?",
-      "Voie prête. Quel ticket souhaitez-vous — Regular, Extra ou Deluxe ?"
+      "Bienvenue chez Washiez — comptoir ouvert aux joueurs et au staff. Regular, Extra ou Deluxe ?",
+      "Voie prête. Besoin d'aide joueur ou d'un repère staff — Regular, Extra ou Deluxe ?"
     ]
   }
 };
@@ -567,9 +594,11 @@ let theme = store.get("washai_theme", "auto");
 let seq = 0;
 let sessionCode = "";
 const history = [];
+const transcript = [];
 
 const stream = document.getElementById("stream");
-const topicsEl = document.getElementById("topics");
+const playersEl = document.getElementById("players");
+const staffEl = document.getElementById("staff");
 const cmdsEl = document.getElementById("cmds");
 const filterInput = document.getElementById("filter-input");
 const countEl = document.getElementById("count");
@@ -606,7 +635,7 @@ function renderStamp() {
 
   const stamp = document.createElement("span");
   stamp.className = "session-stamp";
-  stamp.textContent = `${TXT[lang].stampLabel} #${sessionCode} // OPEN`;
+  stamp.textContent = `${TXT[lang].stampLabel} #${sessionCode} // PLAYERS & STAFF`;
 
   const date = document.createElement("span");
   date.className = "stamp-date";
@@ -637,10 +666,13 @@ function addEntry(text, role, { pending = false, copyable = false } = {}) {
   right.appendChild(body);
 
   if (!pending) {
+    const stampTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    transcript.push(`[${String(seq).padStart(2, "0")}] ${role.toUpperCase()} (${stampTime}): ${text}`);
+
     const foot = document.createElement("div");
     foot.className = "entry-foot";
     const stamp = document.createElement("span");
-    stamp.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    stamp.textContent = stampTime;
     foot.appendChild(stamp);
 
     if (copyable) {
@@ -697,24 +729,28 @@ function buildList(container, items, term = "") {
 
 function refreshLists() {
   const t = TXT[lang];
-  buildList(topicsEl, t.topics, filterInput.value);
+  buildList(playersEl, t.players, filterInput.value);
+  buildList(staffEl, t.staff, filterInput.value);
   buildList(cmdsEl, t.cmds, filterInput.value);
 }
 
 function syncUI() {
   const t = TXT[lang];
   document.documentElement.lang = lang;
+  document.getElementById("kicker").textContent = t.kicker;
   document.getElementById("title").textContent = t.title;
   document.getElementById("subtitle").textContent = t.subtitle;
   document.getElementById("lbl-filter").textContent = t.lblFilter;
   filterInput.placeholder = t.filterPlaceholder;
   document.getElementById("lbl-lang").textContent = t.lblLang;
   document.getElementById("lbl-theme").textContent = t.lblTheme;
-  document.getElementById("lbl-topics").textContent = t.lblTopics;
+  document.getElementById("lbl-players").textContent = t.lblPlayers;
+  document.getElementById("lbl-staff").textContent = t.lblStaff;
   document.getElementById("lbl-cmds").textContent = t.lblCmds;
   document.getElementById("status").textContent = t.status;
   document.getElementById("link-play").textContent = t.play;
   document.getElementById("link-site").textContent = t.site;
+  document.getElementById("export").textContent = t.exportBtn;
   document.getElementById("clear").textContent = t.clear;
   q.placeholder = t.placeholder;
   send.textContent = t.send;
@@ -726,6 +762,7 @@ function syncUI() {
 
 function resetLog() {
   history.length = 0;
+  transcript.length = 0;
   seq = 0;
   sessionCode = makeSessionCode();
   stream.textContent = "";
@@ -734,12 +771,24 @@ function resetLog() {
   addEntry(pool[Math.floor(Math.random() * pool.length)], "bot", { copyable: true });
 }
 
+function exportLog() {
+  const header = `WASHIEZ SESSION #${sessionCode} (${lang.toUpperCase()})\n${"=".repeat(36)}\n`;
+  const blob = new Blob([header + transcript.join("\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `washiez-session-${sessionCode}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function runCommand(raw) {
   const t = TXT[lang];
   const [cmd, arg] = raw.trim().toLowerCase().split(/\s+/);
   addEntry(raw, "user");
   if (cmd === "/help") return addEntry(t.help, "bot", { copyable: true });
   if (cmd === "/tickets") return addEntry(t.tickets, "bot", { copyable: true });
+  if (cmd === "/shift") return addEntry(t.shift, "bot", { copyable: true });
   if (cmd === "/clear") return resetLog();
   if (cmd === "/theme" && ["auto", "light", "dark"].includes(arg)) {
     theme = arg;
@@ -789,6 +838,13 @@ async function submitText(text) {
 
 filterInput.addEventListener("input", refreshLists);
 
+window.addEventListener("keydown", e => {
+  if (e.altKey && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    filterInput.focus();
+  }
+});
+
 document.querySelectorAll("[data-lang]").forEach(b => {
   b.onclick = () => {
     if (b.dataset.lang === lang) return;
@@ -815,6 +871,7 @@ form.onsubmit = e => {
   submitText(val);
 };
 
+document.getElementById("export").onclick = exportLog;
 document.getElementById("clear").onclick = resetLog;
 
 applyTheme();
