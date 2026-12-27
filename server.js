@@ -7,7 +7,8 @@ const app = express();
 
 const ALLOWED_ORIGINS = new Set([
   "https://pvpfactionadmin-hub.github.io",
-  "https://washai-1.onrender.com"
+  "https://washai-1.onrender.com",
+  "https://wash-help.bonjour7858.workers.dev/"
 ]);
 
 app.use((req, res, next) => {
