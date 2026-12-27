@@ -3,446 +3,658 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Washiez Help</title>
+<title>Washiez Help — Bay Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg-grad:linear-gradient(135deg, #1e3a8a 0%, #2563eb 38%, #7f1d1d 74%, #dc2626 100%);
-  --surface:rgba(255,255,255,.95);
-  --surface-2:#f3f6fb;
-  --surface-3:#ffffff;
-  --border:#dbe3ee;
-  --text:#0f172a;
-  --muted:#5c6b82;
-  --blue:#2563eb;
-  --red:#dc2626;
-  --brand-ink:#ffffff;
-  --ok:#10b981;
-  --bubble-bot:#ffffff;
-  --bubble-bot-border:#cbd5e1;
-  --shadow:0 26px 65px -20px rgba(15,23,42,.48);
-  color-scheme:light;
+:root {
+  --bg-a: #0f296b;
+  --bg-b: #1d4ed8;
+  --bg-c: #7f1d1d;
+  --bg-d: #b91c1c;
+  --paper: #fbfaf7;
+  --paper-2: #f2efe9;
+  --ink: #141b2d;
+  --ink-soft: #546078;
+  --line: rgba(20, 27, 45, 0.12);
+  --blue: #1d4ed8;
+  --red: #c81e1e;
+  --mint: #0f9d6e;
+  --bubble-bot: #ffffff;
+  --bubble-bot-line: rgba(29, 78, 216, 0.18);
+  --shadow: 0 28px 70px -24px rgba(7, 14, 34, 0.62);
+  color-scheme: light;
 }
-[data-theme="dark"]{
-  --bg-grad:linear-gradient(135deg, #090e1a 0%, #172554 42%, #450a0a 78%, #7f1d1d 100%);
-  --surface:rgba(13,19,30,.93);
-  --surface-2:#0b111b;
-  --surface-3:#121b2b;
-  --border:#223147;
-  --text:#e8eef7;
-  --muted:#94a3b8;
-  --blue:#3b82f6;
-  --red:#ef4444;
-  --brand-ink:#ffffff;
-  --ok:#34d399;
-  --bubble-bot:#152032;
-  --bubble-bot-border:#2a3c57;
-  --shadow:0 28px 70px -20px rgba(0,0,0,.82);
-  color-scheme:dark;
+
+[data-theme="dark"] {
+  --bg-a: #070d1d;
+  --bg-b: #122658;
+  --bg-c: #3b0b12;
+  --bg-d: #6e141c;
+  --paper: #101624;
+  --paper-2: #0b101b;
+  --ink: #eef2f8;
+  --ink-soft: #9aa7bd;
+  --line: rgba(238, 242, 248, 0.11);
+  --blue: #4f86ff;
+  --red: #f05252;
+  --mint: #34d399;
+  --bubble-bot: #172033;
+  --bubble-bot-line: rgba(79, 134, 255, 0.24);
+  --shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.85);
+  color-scheme: dark;
 }
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg-grad:linear-gradient(135deg, #090e1a 0%, #172554 42%, #450a0a 78%, #7f1d1d 100%);
-    --surface:rgba(13,19,30,.93);
-    --surface-2:#0b111b;
-    --surface-3:#121b2b;
-    --border:#223147;
-    --text:#e8eef7;
-    --muted:#94a3b8;
-    --blue:#3b82f6;
-    --red:#ef4444;
-    --brand-ink:#ffffff;
-    --ok:#34d399;
-    --bubble-bot:#152032;
-    --bubble-bot-border:#2a3c57;
-    --shadow:0 28px 70px -20px rgba(0,0,0,.82);
-    color-scheme:dark;
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-a: #070d1d;
+    --bg-b: #122658;
+    --bg-c: #3b0b12;
+    --bg-d: #6e141c;
+    --paper: #101624;
+    --paper-2: #0b101b;
+    --ink: #eef2f8;
+    --ink-soft: #9aa7bd;
+    --line: rgba(238, 242, 248, 0.11);
+    --blue: #4f86ff;
+    --red: #f05252;
+    --mint: #34d399;
+    --bubble-bot: #172033;
+    --bubble-bot-line: rgba(79, 134, 255, 0.24);
+    --shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.85);
+    color-scheme: dark;
   }
 }
 
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-  margin:0;
-  background:var(--bg-grad) fixed;
-  color:var(--text);
-  font-family:"Space Grotesk",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  display:flex;justify-content:center;align-items:center;
-  padding:20px 16px;
-}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
 
-.app{
-  position:relative;
-  width:100%;max-width:840px;height:calc(100dvh - 40px);min-height:560px;
-  background:var(--surface);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid var(--border);border-radius:22px;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
-}
-
-.bay-stripe{
-  height:6px;flex:none;
-  background:repeating-linear-gradient(
-    -45deg,
-    var(--blue) 0 12px,
-    rgba(255,255,255,.88) 12px 18px,
-    var(--red) 18px 30px,
-    rgba(255,255,255,.88) 30px 36px
-  );
-  opacity:.95;
-}
-
-header{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:14px 20px;border-bottom:1px solid var(--border);
-  background:color-mix(in srgb,var(--surface) 92%,transparent);
-}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{
-  width:42px;height:42px;border-radius:13px;
-  background:linear-gradient(135deg, var(--blue), var(--red));
-  color:#fff;
-  display:grid;place-items:center;font-size:20px;flex:none;
-  box-shadow:0 8px 20px -8px rgba(37,99,235,.65);
-}
-.title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-h1{margin:0;font-size:16px;font-weight:750;letter-spacing:-.02em}
-.live-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:11px;font-weight:650;color:var(--ok);
-  background:color-mix(in srgb,var(--ok) 12%,transparent);
-  border:1px solid color-mix(in srgb,var(--ok) 28%,transparent);
-  padding:2px 8px;border-radius:999px;
-}
-.live-dot{
-  width:6px;height:6px;border-radius:50%;background:var(--ok);
-  animation:pulse 2.2s ease-in-out infinite;
-}
-.sub{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
-
-.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.seg{
-  display:inline-flex;padding:3px;border-radius:10px;
-  background:var(--surface-2);border:1px solid var(--border);
-}
-.seg-btn{
-  border:0;background:transparent;color:var(--muted);
-  font:inherit;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:7px;
-  cursor:pointer;transition:background .15s,color .15s,transform .12s;
-}
-.seg-btn:active{transform:scale(.96)}
-.seg-btn.active{
-  background:linear-gradient(135deg,var(--blue),var(--red));
-  color:var(--brand-ink);
-}
-
-#chat{
-  flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
   background:
-    radial-gradient(640px 280px at 8% 0%, color-mix(in srgb,var(--blue) 13%,transparent), transparent 65%),
-    radial-gradient(640px 280px at 92% 100%, color-mix(in srgb,var(--red) 13%,transparent), transparent 65%),
-    var(--surface-2);
-  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 35%,transparent) transparent;
-}
-#chat::-webkit-scrollbar{width:8px}
-#chat::-webkit-scrollbar-thumb{
-  background:color-mix(in srgb,var(--muted) 30%,transparent);
-  border-radius:999px;border:2px solid transparent;background-clip:content-box;
-}
-
-.msg-wrap{
-  display:flex;flex-direction:column;gap:4px;
-  max-width:min(82%,580px);
-  animation:msgIn .22s cubic-bezier(.2,.8,.2,1) both;
-}
-.msg-wrap.bot{align-self:flex-start}
-.msg-wrap.user{align-self:flex-end}
-
-.msg{
-  padding:12px 16px;border-radius:20px;
-  font-size:14.5px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap;
-}
-.msg.bot{
-  background:var(--bubble-bot);
-  border:1px solid var(--bubble-bot-border);
-  border-left:4px solid var(--blue);
-  border-bottom-left-radius:6px;
-  box-shadow:0 8px 20px -14px rgba(15,23,42,.25);
-}
-.msg.user{
-  background:linear-gradient(135deg,var(--blue),var(--red));
-  color:var(--brand-ink);
-  border-bottom-right-radius:6px;font-weight:550;
-  box-shadow:0 12px 24px -12px rgba(37,99,235,.55);
-}
-.msg.typing{
-  display:inline-flex;align-items:center;gap:6px;
-  color:var(--muted);padding:13px 18px;
-}
-.dots{display:inline-flex;gap:4px;align-items:center}
-.dots span{
-  width:6px;height:6px;border-radius:50%;background:var(--muted);
-  animation:bounce 1.2s infinite ease-in-out;
-}
-.dots span:nth-child(2){animation-delay:.15s}
-.dots span:nth-child(3){animation-delay:.3s}
-
-.msg-meta{
-  display:flex;align-items:center;gap:8px;padding:0 6px;
-  font-size:11px;color:var(--muted);
-}
-.msg-wrap.user .msg-meta{justify-content:flex-end}
-.copy-btn{
-  opacity:0;pointer-events:none;
-  background:none;border:0;padding:1px 6px;border-radius:6px;
-  color:var(--muted);font:inherit;font-size:11px;cursor:pointer;
-  transition:opacity .15s,background .15s,color .15s;
-}
-.msg-wrap.bot:hover .copy-btn,
-.msg-wrap.bot:focus-within .copy-btn,
-.copy-btn.copied{opacity:1;pointer-events:auto}
-.copy-btn:hover{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--text)}
-
-.controls{
-  padding:12px 18px 15px;border-top:1px solid var(--border);
-  background:color-mix(in srgb,var(--surface) 94%,transparent);
+    radial-gradient(900px 600px at 12% 15%, color-mix(in srgb, var(--bg-b) 85%, transparent), transparent 65%),
+    radial-gradient(860px 580px at 88% 85%, color-mix(in srgb, var(--bg-d) 85%, transparent), transparent 65%),
+    linear-gradient(125deg, var(--bg-a) 0%, var(--bg-c) 100%);
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
 }
 
-.deck-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-bottom:8px;
+.desk {
+  width: 100%;
+  max-width: 880px;
+  height: calc(100dvh - 40px);
+  min-height: 560px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
 }
-.deck-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tab-btn{
-  border:1px solid var(--border);background:var(--surface-2);color:var(--muted);
-  font:inherit;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
-  cursor:pointer;transition:all .14s;
-}
-.tab-btn.active{
-  color:#fff;border-color:transparent;
-  background:linear-gradient(135deg,var(--blue),var(--red));
-}
-.toggle-deck{
-  border:0;background:none;color:var(--muted);font:inherit;font-size:11.5px;
-  cursor:pointer;padding:2px 6px;border-radius:6px;
-}
-.toggle-deck:hover{color:var(--text);background:var(--surface-2)}
 
-#cards{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0, 1fr));
-  gap:8px;
-  margin-bottom:11px;
+/* Double liseré station : discret, pas un ruban de chantier */
+.top-rail {
+  height: 5px;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
-#cards.collapsed{display:none}
-.card-btn{
-  text-align:left;
-  display:flex;align-items:center;gap:10px;
-  padding:9px 11px;border-radius:12px;
-  background:var(--surface-3);border:1px solid var(--border);
-  color:var(--text);font:inherit;cursor:pointer;
-  transition:transform .13s,border-color .15s,box-shadow .15s;
-}
-.card-btn:hover{
-  transform:translateY(-2px);
-  border-color:var(--blue);
-  box-shadow:0 8px 18px -12px color-mix(in srgb,var(--blue) 55%,transparent);
-}
-.card-btn:nth-child(even):hover{
-  border-color:var(--red);
-  box-shadow:0 8px 18px -12px color-mix(in srgb,var(--red) 55%,transparent);
-}
-.card-icon{
-  width:30px;height:30px;border-radius:9px;flex:none;
-  display:grid;place-items:center;font-size:15px;
-  background:color-mix(in srgb,var(--blue) 12%,transparent);
-}
-.card-btn:nth-child(even) .card-icon{
-  background:color-mix(in srgb,var(--red) 12%,transparent);
-}
-.card-title{display:block;font-size:12.5px;font-weight:700;line-height:1.2}
-.card-sub{display:block;font-size:11px;color:var(--muted);line-height:1.25;margin-top:2px}
+.top-rail span:first-child { background: var(--blue); }
+.top-rail span:last-child { background: var(--red); }
 
-form{display:flex;gap:8px;align-items:center}
-input{
-  flex:1;min-width:0;height:44px;padding:0 16px;border-radius:999px;
-  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
-  font:inherit;font-size:14.5px;transition:border-color .15s,box-shadow .15s;
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px 22px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 90%, var(--paper-2));
 }
-input::placeholder{color:var(--muted)}
-input:focus{
-  outline:none;border-color:var(--blue);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent);
-}
-.btn-send{
-  height:44px;padding:0 20px;border-radius:999px;border:0;
-  background:linear-gradient(135deg,var(--blue),var(--red));
-  color:var(--brand-ink);font:inherit;font-size:14px;font-weight:700;
-  cursor:pointer;transition:transform .12s,filter .15s;
-}
-.btn-send:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
-.btn-send:disabled{opacity:.5;cursor:not-allowed}
 
-.footer{
-  margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  font-size:12px;color:var(--muted);
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
-nav{display:flex;gap:14px;flex-wrap:wrap}
-nav a{
-  color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;
-  transition:color .15s,border-color .15s;
-}
-nav a:hover{color:var(--text);border-bottom-color:var(--red)}
-.footer-right{display:flex;align-items:center;gap:12px}
-.count{font-variant-numeric:tabular-nums}
-.btn-clear{
-  background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;
-}
-.btn-clear:hover{color:var(--text);text-decoration:underline}
 
-@keyframes msgIn{
-  from{opacity:0;transform:translateY(6px)}
-  to{opacity:1;transform:translateY(0)}
+.plate {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, var(--blue), #16379c 55%, var(--red));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 8px 18px -10px rgba(20,27,45,.55);
+  transform: rotate(-2deg);
 }
-@keyframes bounce{
-  0%,80%,100%{transform:translateY(0);opacity:.45}
-  40%{transform:translateY(-4px);opacity:1}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
 }
-@keyframes pulse{
-  0%,100%{opacity:1;transform:scale(1)}
-  50%{opacity:.45;transform:scale(.82)}
+
+h1 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-@media(max-width:700px){
-  #cards{grid-template-columns:repeat(2, minmax(0, 1fr))}
+
+.bay-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  background: var(--paper-2);
 }
-@media(max-width:600px){
-  body{padding:0;background:var(--surface-2)}
-  .app{height:100dvh;min-height:0;border-radius:0;border:0;box-shadow:none}
-  .msg-wrap{max-width:90%}
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mint);
+}
+.status-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.switches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+.pill-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.pill-btn.active {
+  background: var(--blue);
+  color: #fff;
+}
+.pill-group[data-role="lang"] .pill-btn.active {
+  background: var(--red);
+}
+
+#feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background:
+    radial-gradient(520px 260px at 0% 0%, color-mix(in srgb, var(--blue) 7%, transparent), transparent 70%),
+    radial-gradient(520px 260px at 100% 100%, color-mix(in srgb, var(--red) 7%, transparent), transparent 70%),
+    var(--paper-2);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink-soft) 35%, transparent) transparent;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: min(82%, 590px);
+  animation: popIn 0.2s ease-out both;
+}
+.turn.bot { align-self: flex-start; }
+.turn.user { align-self: flex-end; }
+
+.bubble {
+  padding: 13px 16px;
+  border-radius: 18px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.turn.bot .bubble {
+  background: var(--bubble-bot);
+  border: 1px solid var(--bubble-bot-line);
+  border-left: 3.5px solid var(--blue);
+  border-bottom-left-radius: 5px;
+  box-shadow: 0 6px 18px -14px rgba(20, 27, 45, 0.35);
+}
+
+.turn.user .bubble {
+  background: linear-gradient(135deg, var(--blue), color-mix(in srgb, var(--blue) 55%, var(--red)));
+  color: #fff;
+  font-weight: 500;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 10px 22px -12px rgba(29, 78, 216, 0.6);
+}
+
+.bubble.typing {
+  display: inline-flex;
+  gap: 5px;
+  padding: 14px 18px;
+}
+.bubble.typing i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  animation: dot 1.1s infinite ease-in-out;
+}
+.bubble.typing i:nth-child(2) { animation-delay: 0.16s; }
+.bubble.typing i:nth-child(3) { animation-delay: 0.32s; }
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 5px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.turn.user .meta { justify-content: flex-end; }
+
+.copy {
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+.turn.bot:hover .copy,
+.turn.bot:focus-within .copy,
+.copy.done {
+  opacity: 1;
+  pointer-events: auto;
+}
+.copy:hover {
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  color: var(--ink);
+}
+
+.dock {
+  padding: 13px 22px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.dock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.tab.active {
+  color: #fff;
+  border-color: transparent;
+  background: var(--blue);
+}
+.tab[data-tab="cmds"].active { background: var(--ink); }
+.tab[data-tab="careers"].active { background: var(--red); }
+
+.ghost-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.ghost-toggle:hover { background: var(--paper-2); color: var(--ink); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cards.hidden { display: none; }
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bubble-bot);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: 0 10px 22px -16px color-mix(in srgb, var(--blue) 60%, transparent);
+}
+.card.cmd-card .card-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+}
+.card-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  background: color-mix(in srgb, var(--blue) 11%, transparent);
+}
+.card-title { display: block; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.card-note { display: block; font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+
+.composer {
+  display: flex;
+  gap: 9px;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+}
+.composer input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+
+.send {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 13px;
+  border: 0;
+  background: linear-gradient(135deg, var(--blue), var(--red));
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.14s;
+}
+.send:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+.send:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.foot {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.links { display: flex; gap: 15px; flex-wrap: wrap; }
+.links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.links a:hover { color: var(--ink); border-bottom-color: var(--red); }
+
+.foot-actions { display: flex; align-items: center; gap: 12px; }
+.counter { font-family: "JetBrains Mono", monospace; font-size: 11.5px; }
+.reset {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.reset:hover { color: var(--ink); text-decoration: underline; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+
+@media (max-width: 720px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  body { padding: 0; background: var(--paper); }
+  .desk { height: 100dvh; min-height: 0; border-radius: 0; border: 0; box-shadow: none; }
+  .turn { max-width: 90%; }
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="bay-stripe" aria-hidden="true"></div>
-  <header>
-    <div class="brand">
-      <div class="logo" aria-hidden="true">🚗</div>
+<div class="desk">
+  <div class="top-rail" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="topbar">
+    <div class="identity">
+      <div class="plate" aria-hidden="true">🚗</div>
       <div>
-        <div class="title-row">
+        <div class="title-line">
           <h1 id="title">Washiez Help</h1>
-          <span class="live-pill"><span class="live-dot" aria-hidden="true"></span><span id="status-text">Online</span></span>
+          <span class="bay-tag">BAY 01</span>
+          <span class="status-dot" id="status">Online</span>
         </div>
-        <p class="sub" id="subtitle">Roblox Washiez Assistant</p>
+        <p class="tagline" id="subtitle">Roblox Washiez Desk</p>
       </div>
     </div>
-    <div class="header-right">
-      <div class="seg" role="group" aria-label="Theme">
-        <button class="seg-btn" type="button" data-theme="auto">Auto</button>
-        <button class="seg-btn" type="button" data-theme="light">Light</button>
-        <button class="seg-btn" type="button" data-theme="dark">Dark</button>
+
+    <div class="switches">
+      <div class="pill-group" data-role="theme" role="group" aria-label="Theme">
+        <button class="pill-btn" type="button" data-theme="auto">Auto</button>
+        <button class="pill-btn" type="button" data-theme="light">Light</button>
+        <button class="pill-btn" type="button" data-theme="dark">Dark</button>
       </div>
-      <div class="seg" role="group" aria-label="Language">
-        <button class="seg-btn active" type="button" data-lang="en">EN</button>
-        <button class="seg-btn" type="button" data-lang="fr">FR</button>
+      <div class="pill-group" data-role="lang" role="group" aria-label="Language">
+        <button class="pill-btn active" type="button" data-lang="en">EN</button>
+        <button class="pill-btn" type="button" data-lang="fr">FR</button>
       </div>
     </div>
   </header>
 
-  <main id="chat" aria-live="polite"></main>
+  <main id="feed" aria-live="polite"></main>
 
-  <div class="controls">
-    <div class="deck-head">
-      <div class="deck-tabs" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="wash">Wash & Ops</button>
-        <button class="tab-btn" type="button" data-tab="careers">Careers</button>
+  <section class="dock">
+    <div class="dock-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab active" type="button" data-tab="wash">Wash & Ops</button>
+        <button class="tab" type="button" data-tab="careers">Careers</button>
+        <button class="tab" type="button" data-tab="cmds">Commands</button>
       </div>
-      <button class="toggle-deck" id="toggle-deck" type="button">Hide cards</button>
+      <button class="ghost-toggle" id="toggle-cards" type="button">Hide cards</button>
     </div>
-    <div id="cards"></div>
 
-    <form id="form">
-      <input id="q" aria-label="Ask a question about Washiez…" placeholder="Ask a question about Washiez…" autocomplete="off">
-      <button class="btn-send" id="send" type="submit">Send</button>
+    <div class="cards" id="cards"></div>
+
+    <form class="composer" id="composer">
+      <input id="input" autocomplete="off" placeholder="Ask about Washiez or type /help…">
+      <button class="send" id="send" type="submit">Send</button>
     </form>
 
-    <div class="footer">
-      <nav aria-label="Washiez links">
+    <div class="foot">
+      <nav class="links" aria-label="Washiez links">
         <a id="link-play" href="https://www.roblox.com/games/6764533218/Washiez" target="_blank" rel="noopener">Play</a>
         <a href="https://www.roblox.com/games/6884042552/Application-Center" target="_blank" rel="noopener">Application</a>
         <a href="https://www.roblox.com/games/6868593153/Training-Center" target="_blank" rel="noopener">Training</a>
         <a id="link-site" href="https://washiez.com/" target="_blank" rel="noopener">Official site</a>
       </nav>
-      <div class="footer-right">
-        <span class="count" id="count">0 msg</span>
-        <button class="btn-clear" id="clear" type="button">Clear</button>
+      <div class="foot-actions">
+        <span class="counter" id="counter">0 msg</span>
+        <button class="reset" id="reset" type="button">Clear</button>
       </div>
     </div>
-  </div>
+  </section>
 </div>
 
 <script>
 const API_URL = "https://washai-1.onrender.com/api/chat";
 
-const I18N = {
+const COPY = {
   en: {
     title: "Washiez Help",
     status: "Online",
-    subtitle: "Roblox Washiez Assistant",
-    placeholder: "Ask a question about Washiez…",
+    subtitle: "Roblox Washiez Desk",
+    placeholder: "Ask about Washiez or type /help…",
     send: "Send",
     clear: "Clear",
     play: "Play",
     site: "Official site",
     copy: "Copy",
     copied: "Copied",
-    msgUnit: "msg",
-    hideCards: "Hide cards",
-    showCards: "Show cards",
-    tabWash: "Wash & Ops",
-    tabCareers: "Careers",
-    errorNet: "Network error. Please try again in a moment.",
-    fallback: "Response unavailable right now.",
+    unit: "msg",
+    hide: "Hide cards",
+    show: "Show cards",
+    tabs: { wash: "Wash & Ops", careers: "Careers", cmds: "Commands" },
+    netErr: "Network hiccup — try again in a second.",
+    fallback: "No reply received.",
+    help: "/help — Commands\n/tickets — Regular, Extra, Deluxe\n/lang en|fr — Language\n/theme auto|light|dark — Theme\n/cards — Toggle cards\n/clear — Reset",
+    tickets: "Tickets: Regular (standard), Extra (deep wash), Deluxe (full finish). 🚗✨",
+    unknown: "Unknown command. Type /help.",
     decks: {
       wash: [
-        { icon: "🧼", title: "Wash my car", sub: "Tunnels & tickets", prompt: "Wash my car" },
-        { icon: "☕", title: "Cafe & gas", sub: "Drinks & fuel", prompt: "Cafe and gas" },
-        { icon: "🚨", title: "Jail", sub: "Rules & release", prompt: "Jail" }
+        { icon: "🧼", title: "Wash my car", note: "Tunnels & passes", prompt: "Wash my car" },
+        { icon: "☕", title: "Cafe & gas", note: "Drinks & fuel", prompt: "Cafe and gas" },
+        { icon: "🚨", title: "Jail", note: "Rules & release", prompt: "Jail" }
       ],
       careers: [
-        { icon: "🪪", title: "Become employee", sub: "Application Center", prompt: "Become an employee" },
-        { icon: "📈", title: "Rank up", sub: "Sessions & points", prompt: "Rank up" },
-        { icon: "🎧", title: "Contact staff", sub: "Support & tickets", prompt: "Contact staff" }
+        { icon: "🪪", title: "Become employee", note: "Application Center", prompt: "Become an employee" },
+        { icon: "📈", title: "Rank up", note: "Sessions & points", prompt: "Rank up" },
+        { icon: "🎧", title: "Contact staff", note: "Support desk", prompt: "Contact staff" }
+      ],
+      cmds: [
+        { icon: "⌨️", title: "/help", note: "List commands", prompt: "/help", isCmd: true },
+        { icon: "🎟️", title: "/tickets", note: "Pass tiers", prompt: "/tickets", isCmd: true },
+        { icon: "🌓", title: "/theme dark", note: "Dark mode", prompt: "/theme dark", isCmd: true },
+        { icon: "🌐", title: "/lang fr", note: "French UI", prompt: "/lang fr", isCmd: true },
+        { icon: "🗂️", title: "/cards", note: "Toggle deck", prompt: "/cards", isCmd: true },
+        { icon: "🧹", title: "/clear", note: "Reset chat", prompt: "/clear", isCmd: true }
       ]
     }
   },
   fr: {
     title: "Aide Washiez",
     status: "En ligne",
-    subtitle: "Assistant Roblox Washiez",
-    placeholder: "Pose une question sur Washiez…",
+    subtitle: "Comptoir Roblox Washiez",
+    placeholder: "Question Washiez ou /help…",
     send: "Envoyer",
     clear: "Effacer",
     play: "Jouer",
     site: "Site officiel",
     copy: "Copier",
     copied: "Copié",
-    msgUnit: "msg",
-    hideCards: "Masquer cartes",
-    showCards: "Afficher cartes",
-    tabWash: "Lavage & Ops",
-    tabCareers: "Carrières",
-    errorNet: "Erreur réseau. Réessaie dans un instant.",
-    fallback: "Réponse indisponible pour le moment.",
+    unit: "msg",
+    hide: "Masquer cartes",
+    show: "Afficher cartes",
+    tabs: { wash: "Lavage & Ops", careers: "Carrières", cmds: "Commandes" },
+    netErr: "Petit souci réseau — réessaie dans un instant.",
+    fallback: "Aucune réponse reçue.",
+    help: "/help — Commandes\n/tickets — Regular, Extra, Deluxe\n/lang en|fr — Langue\n/theme auto|light|dark — Thème\n/cards — Afficher/masquer\n/clear — Réinitialiser",
+    tickets: "Tickets : Regular (base), Extra (approfondi), Deluxe (complet). 🚗✨",
+    unknown: "Commande inconnue. Tape /help.",
     decks: {
       wash: [
-        { icon: "🧼", title: "Laver ma voiture", sub: "Tunnels & tickets", prompt: "Laver ma voiture" },
-        { icon: "☕", title: "Café & essence", sub: "Boissons & pompe", prompt: "Café et essence" },
-        { icon: "🚨", title: "Prison", sub: "Règles & sanctions", prompt: "Prison" }
+        { icon: "🧼", title: "Laver ma voiture", note: "Tunnels & tickets", prompt: "Laver ma voiture" },
+        { icon: "☕", title: "Café & essence", note: "Boissons & pompe", prompt: "Café et essence" },
+        { icon: "🚨", title: "Prison", note: "Règles & sanctions", prompt: "Prison" }
       ],
       careers: [
-        { icon: "🪪", title: "Devenir employé", sub: "Candidature", prompt: "Devenir employé" },
-        { icon: "📈", title: "Monter en grade", sub: "Sessions & points", prompt: "Monter en grade" },
-        { icon: "🎧", title: "Contacter le staff", sub: "Aide & modération", prompt: "Contacter le staff" }
+        { icon: "🪪", title: "Devenir employé", note: "Candidature", prompt: "Devenir employé" },
+        { icon: "📈", title: "Monter en grade", note: "Sessions & points", prompt: "Monter en grade" },
+        { icon: "🎧", title: "Contacter le staff", note: "Aide & modération", prompt: "Contacter le staff" }
+      ],
+      cmds: [
+        { icon: "⌨️", title: "/help", note: "Commandes", prompt: "/help", isCmd: true },
+        { icon: "🎟️", title: "/tickets", note: "Formules", prompt: "/tickets", isCmd: true },
+        { icon: "🌓", title: "/theme dark", note: "Mode sombre", prompt: "/theme dark", isCmd: true },
+        { icon: "🌐", title: "/lang en", note: "Passer en EN", prompt: "/lang en", isCmd: true },
+        { icon: "🗂️", title: "/cards", note: "Toggle cartes", prompt: "/cards", isCmd: true },
+        { icon: "🧹", title: "/clear", note: "Reset chat", prompt: "/clear", isCmd: true }
       ]
     }
   }
@@ -450,242 +662,264 @@ const I18N = {
 
 const WELCOMES = {
   en: [
-    "Hello and welcome to Washiez! 🚗✨ Which ticket would you like? We have 3 options: Regular, Extra, or Deluxe. 🧼",
-    "Welcome to Washiez! 👋🫧 Ready for a shine? Pick your ticket: Regular, Extra, or Deluxe! 🚘",
-    "Hey there! ✨🧽 Let's get your ride spotless — Regular, Extra, or Deluxe today? 🚿"
+    "Hello and welcome to Washiez! 🚗✨ Which ticket would you like? Regular, Extra, or Deluxe. 🧼",
+    "Welcome to Washiez! 👋🫧 Ready for a shine — Regular, Extra, or Deluxe? 🚘"
   ],
   fr: [
-    "Bonjour et bienvenue chez Washiez ! 🚗✨ Quel ticket souhaitez-vous ? Il y a 3 options : Regular, Extra ou Deluxe. 🧼",
-    "Bienvenue chez Washiez ! 👋🫧 On s'occupe de votre véhicule ? Regular, Extra ou Deluxe ? 🚘",
-    "Hey ! ✨🧽 Prêt pour un passage au tunnel ? Quel ticket : Regular, Extra ou Deluxe ? 🚿"
+    "Bonjour et bienvenue chez Washiez ! 🚗✨ Quel ticket souhaitez-vous ? Regular, Extra ou Deluxe. 🧼",
+    "Bienvenue chez Washiez ! 👋🫧 On lance le lavage — Regular, Extra ou Deluxe ? 🚘"
   ]
 };
 
-let lang = localStorage.getItem("washai_lang") === "fr" ? "fr" : "en";
-let theme = localStorage.getItem("washai_theme") || "auto";
-let activeTab = "wash";
+const store = {
+  get(k, d) {
+    try { return localStorage.getItem(k) ?? d; } catch { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, v); } catch (e) { console.warn(e); }
+  }
+};
 
-const chat = document.getElementById("chat");
-const cardsEl = document.getElementById("cards");
-const toggleDeckBtn = document.getElementById("toggle-deck");
-const form = document.getElementById("form");
-const input = document.getElementById("q");
-const sendBtn = document.getElementById("send");
-const countEl = document.getElementById("count");
+let lang = store.get("washai_lang", "en") === "fr" ? "fr" : "en";
+let theme = store.get("washai_theme", "auto");
+let tab = "wash";
+let count = 0;
 const history = [];
-let messageCount = 0;
+
+const feed = document.getElementById("feed");
+const cards = document.getElementById("cards");
+const toggleCards = document.getElementById("toggle-cards");
+const composer = document.getElementById("composer");
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const counter = document.getElementById("counter");
 
 function applyTheme() {
   if (theme === "auto") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.setAttribute("data-theme", theme);
-  document.querySelectorAll("[data-theme]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.theme === theme);
-  });
+  document.querySelectorAll("[data-theme]").forEach(b => b.classList.toggle("active", b.dataset.theme === theme));
 }
 
-function formatTime() {
-  return new Date().toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-US", {
-    hour: "2-digit",
-    minute: "2-digit"
-  });
-}
-
-function updateCount() {
-  countEl.textContent = `${messageCount} ${I18N[lang].msgUnit}`;
-}
-
-function setFormattedText(el, text) {
-  el.textContent = "";
-  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
-  for (const part of parts) {
+// Parse **bold** safely using text nodes so raw asterisks never leak as XSS.
+function fillText(target, text) {
+  target.textContent = "";
+  for (const part of String(text).split(/(\*\*[^*]+\*\*)/g)) {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      const strong = document.createElement("strong");
-      strong.textContent = part.slice(2, -2);
-      el.appendChild(strong);
+      const s = document.createElement("strong");
+      s.textContent = part.slice(2, -2);
+      target.appendChild(s);
     } else if (part) {
-      el.appendChild(document.createTextNode(part));
+      target.appendChild(document.createTextNode(part));
     }
   }
 }
 
-function addMsg(text, role, { isTyping = false, withCopy = false } = {}) {
-  const wrap = document.createElement("div");
-  wrap.className = `msg-wrap ${role}`;
+function pushTurn(text, role, { typing = false, copyable = false } = {}) {
+  const turn = document.createElement("div");
+  turn.className = `turn ${role}`;
 
-  const el = document.createElement("div");
-  el.className = `msg ${role}${isTyping ? " typing" : ""}`;
+  const bubble = document.createElement("div");
+  bubble.className = `bubble${typing ? " typing" : ""}`;
 
-  if (isTyping) {
-    const dots = document.createElement("span");
-    dots.className = "dots";
-    dots.innerHTML = "<span></span><span></span><span></span>";
-    el.appendChild(dots);
-    wrap.appendChild(el);
-    chat.appendChild(wrap);
-    chat.scrollTop = chat.scrollHeight;
-    return wrap;
+  if (typing) {
+    bubble.innerHTML = "<i></i><i></i><i></i>";
+    turn.appendChild(bubble);
+    feed.appendChild(turn);
+    feed.scrollTop = feed.scrollHeight;
+    return turn;
   }
 
-  setFormattedText(el, text);
-  wrap.appendChild(el);
+  fillText(bubble, text);
+  turn.appendChild(bubble);
 
   const meta = document.createElement("div");
-  meta.className = "msg-meta";
-  const timeSpan = document.createElement("span");
-  timeSpan.textContent = formatTime();
-  meta.appendChild(timeSpan);
+  meta.className = "meta";
+  const clock = document.createElement("span");
+  clock.textContent = new Date().toLocaleTimeString(lang === "fr" ? "fr-FR" : "en-US", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+  meta.appendChild(clock);
 
-  if (withCopy) {
-    const copyBtn = document.createElement("button");
-    copyBtn.type = "button";
-    copyBtn.className = "copy-btn";
-    copyBtn.textContent = I18N[lang].copy;
-    copyBtn.onclick = async () => {
+  if (copyable) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy";
+    btn.textContent = COPY[lang].copy;
+    btn.onclick = async () => {
       try {
         await navigator.clipboard.writeText(text);
-        copyBtn.textContent = I18N[lang].copied;
-        copyBtn.classList.add("copied");
-        setTimeout(() => {
-          copyBtn.textContent = I18N[lang].copy;
-          copyBtn.classList.remove("copied");
-        }, 1400);
-      } catch {}
+        btn.textContent = COPY[lang].copied;
+        btn.classList.add("done");
+        setTimeout(() => { btn.textContent = COPY[lang].copy; btn.classList.remove("done"); }, 1400);
+      } catch (e) { console.warn(e); }
     };
-    meta.appendChild(copyBtn);
+    meta.appendChild(btn);
   }
 
-  wrap.appendChild(meta);
-  chat.appendChild(wrap);
-  chat.scrollTop = chat.scrollHeight;
-
-  messageCount += 1;
-  updateCount();
-  return wrap;
+  turn.appendChild(meta);
+  feed.appendChild(turn);
+  feed.scrollTop = feed.scrollHeight;
+  count += 1;
+  counter.textContent = `${count} ${COPY[lang].unit}`;
+  return turn;
 }
 
-function renderCards() {
-  const t = I18N[lang];
-  const items = t.decks[activeTab] || t.decks.wash;
-  cardsEl.textContent = "";
-  for (const item of items) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "card-btn";
-    b.innerHTML = `<span class="card-icon" aria-hidden="true">${item.icon}</span><span><span class="card-title">${item.title}</span><span class="card-sub">${item.sub}</span></span>`;
-    b.onclick = () => ask(item.prompt);
-    cardsEl.appendChild(b);
+function renderDeck() {
+  const t = COPY[lang];
+  cards.textContent = "";
+  for (const item of (t.decks[tab] || t.decks.wash)) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `card${item.isCmd ? " cmd-card" : ""}`;
+
+    const badge = document.createElement("span");
+    badge.className = "card-badge";
+    badge.textContent = item.icon;
+
+    const textWrap = document.createElement("span");
+    const title = document.createElement("span");
+    title.className = "card-title";
+    title.textContent = item.title;
+    const note = document.createElement("span");
+    note.className = "card-note";
+    note.textContent = item.note;
+
+    textWrap.append(title, note);
+    btn.append(badge, textWrap);
+    btn.onclick = () => sendPrompt(item.prompt);
+    cards.appendChild(btn);
   }
 }
 
-function renderLang() {
-  const t = I18N[lang];
+function syncUI() {
+  const t = COPY[lang];
   document.documentElement.lang = lang;
   document.getElementById("title").textContent = t.title;
-  document.getElementById("status-text").textContent = t.status;
+  document.getElementById("status").textContent = t.status;
   document.getElementById("subtitle").textContent = t.subtitle;
   document.getElementById("send").textContent = t.send;
-  document.getElementById("clear").textContent = t.clear;
+  document.getElementById("reset").textContent = t.clear;
   document.getElementById("link-play").textContent = t.play;
   document.getElementById("link-site").textContent = t.site;
   input.placeholder = t.placeholder;
-  input.setAttribute("aria-label", t.placeholder);
-  toggleDeckBtn.textContent = cardsEl.classList.contains("collapsed") ? t.showCards : t.hideCards;
-  updateCount();
+  counter.textContent = `${count} ${t.unit}`;
+  toggleCards.textContent = cards.classList.contains("hidden") ? t.show : t.hide;
 
-  document.querySelectorAll("[data-lang]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.lang === lang);
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  document.querySelectorAll(".tab").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+    b.textContent = t.tabs[b.dataset.tab];
   });
-
-  document.querySelectorAll(".tab-btn").forEach(tab => {
-    tab.classList.toggle("active", tab.dataset.tab === activeTab);
-    tab.textContent = tab.dataset.tab === "wash" ? t.tabWash : t.tabCareers;
-  });
-
-  renderCards();
+  renderDeck();
 }
 
-async function ask(question) {
-  const t = I18N[lang];
-  addMsg(question, "user");
-  history.push({ role: "user", text: question });
+function runSlash(raw) {
+  const t = COPY[lang];
+  const [cmd, arg] = raw.trim().toLowerCase().split(/\s+/);
+  pushTurn(raw, "user");
+  if (cmd === "/help") return pushTurn(t.help, "bot", { copyable: true });
+  if (cmd === "/tickets") return pushTurn(t.tickets, "bot", { copyable: true });
+  if (cmd === "/clear") return welcome();
+  if (cmd === "/cards") {
+    const h = cards.classList.toggle("hidden");
+    toggleCards.textContent = h ? t.show : t.hide;
+    return;
+  }
+  if (cmd === "/theme" && ["auto", "light", "dark"].includes(arg)) {
+    theme = arg;
+    store.set("washai_theme", theme);
+    applyTheme();
+    return pushTurn(`Theme -> ${arg}`, "bot");
+  }
+  if (cmd === "/lang" && ["en", "fr"].includes(arg)) {
+    lang = arg;
+    store.set("washai_lang", lang);
+    syncUI();
+    return welcome();
+  }
+  pushTurn(t.unknown, "bot");
+}
 
-  const typing = addMsg("", "bot", { isTyping: true });
-  sendBtn.disabled = true;
+async function sendPrompt(text) {
+  if (text.startsWith("/")) return runSlash(text);
+  const t = COPY[lang];
+  pushTurn(text, "user");
+  history.push({ role: "user", text });
+  const pending = pushTurn("", "bot", { typing: true });
+  send.disabled = true;
 
   try {
-    const res = await fetch(API_URL, {
+    const r = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: question,
-        lang,
-        history: history.slice(-8)
-      })
+      body: JSON.stringify({ message: text, lang, history: history.slice(-8) })
     });
-    const data = await res.json();
-    typing.remove();
+    const data = await r.json();
+    pending.remove();
     const reply = data.reply || t.fallback;
-    addMsg(reply, "bot", { withCopy: true });
+    pushTurn(reply, "bot", { copyable: true });
     history.push({ role: "model", text: reply });
-  } catch {
-    typing.remove();
-    addMsg(t.errorNet, "bot", { withCopy: true });
+  } catch (e) {
+    console.warn(e);
+    pending.remove();
+    pushTurn(t.netErr, "bot", { copyable: true });
   } finally {
-    sendBtn.disabled = false;
+    send.disabled = false;
     input.focus();
   }
 }
 
-document.querySelectorAll("[data-lang]").forEach(btn => {
-  btn.onclick = () => {
-    if (btn.dataset.lang === lang) return;
-    lang = btn.dataset.lang;
-    try { localStorage.setItem("washai_lang", lang); } catch {}
-    renderLang();
+function welcome() {
+  history.length = 0;
+  count = 0;
+  feed.textContent = "";
+  const pool = WELCOMES[lang] || WELCOMES.en;
+  pushTurn(pool[Math.floor(Math.random() * pool.length)], "bot", { copyable: true });
+}
+
+document.querySelectorAll("[data-lang]").forEach(b => {
+  b.onclick = () => {
+    if (b.dataset.lang === lang) return;
+    lang = b.dataset.lang;
+    store.set("washai_lang", lang);
+    syncUI();
     welcome();
   };
 });
 
-document.querySelectorAll("[data-theme]").forEach(btn => {
-  btn.onclick = () => {
-    theme = btn.dataset.theme;
-    try { localStorage.setItem("washai_theme", theme); } catch {}
+document.querySelectorAll("[data-theme]").forEach(b => {
+  b.onclick = () => {
+    theme = b.dataset.theme;
+    store.set("washai_theme", theme);
     applyTheme();
   };
 });
 
-document.querySelectorAll(".tab-btn").forEach(tab => {
-  tab.onclick = () => {
-    activeTab = tab.dataset.tab;
-    renderLang();
+document.querySelectorAll(".tab").forEach(b => {
+  b.onclick = () => {
+    tab = b.dataset.tab;
+    syncUI();
   };
 });
 
-toggleDeckBtn.onclick = () => {
-  const collapsed = cardsEl.classList.toggle("collapsed");
-  toggleDeckBtn.textContent = collapsed ? I18N[lang].showCards : I18N[lang].hideCards;
+toggleCards.onclick = () => {
+  const h = cards.classList.toggle("hidden");
+  toggleCards.textContent = h ? COPY[lang].show : COPY[lang].hide;
 };
 
-form.onsubmit = e => {
+composer.onsubmit = e => {
   e.preventDefault();
   const q = input.value.trim();
-  if (!q || sendBtn.disabled) return;
+  if (!q || send.disabled) return;
   input.value = "";
-  ask(q);
+  sendPrompt(q);
 };
 
-function welcome() {
-  history.length = 0;
-  messageCount = 0;
-  chat.textContent = "";
-  const pool = WELCOMES[lang] || WELCOMES.en;
-  const msg = pool[Math.floor(Math.random() * pool.length)];
-  addMsg(msg, "bot", { withCopy: true });
-}
+document.getElementById("reset").onclick = welcome;
 
-document.getElementById("clear").onclick = welcome;
 applyTheme();
-renderLang();
+syncUI();
 welcome();
 </script>
 </body>
